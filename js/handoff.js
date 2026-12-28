@@ -51,9 +51,13 @@
     var doc = new DOMParser().parseFromString(html, "text/html");
     var v = document.createElement("div");
     v.className = "case-view is-measuring";
-    // scripts are not carried across; case.js is already here
+    // scripts are not carried across; case.js is already here. Nor is the
+    // header and its menu: since 21 Dec 2026 they are the same on every
+    // page, so the landing page's own stay up over the view
     Array.prototype.forEach.call(doc.body.children, function (el) {
-      if (el.tagName !== "SCRIPT") v.appendChild(document.importNode(el, true));
+      if (el.tagName === "SCRIPT") return;
+      if (el.classList.contains("masthead") || el.id === "menu") return;
+      v.appendChild(document.importNode(el, true));
     });
     /* The case page hangs --accent off its <body>; the body here belongs
        to the landing page, so the view carries it instead. */
@@ -97,7 +101,11 @@
       if (!soft || !card) { commit(v, url); return; }
 
       var img = card.querySelector("img");
-      var fromCover = img.getBoundingClientRect();
+      /* The frame, not the picture: since 21 Dec 2026 the picture drifts
+         and swells a little inside a card that is not quite at rest, so
+         the card's own box is what the eye sees. The ghost covers it the
+         same way the picture does. */
+      var fromCover = card.getBoundingClientRect();
       var radius = getComputedStyle(card).borderTopLeftRadius;
 
       var layer = document.createElement("div");
@@ -164,6 +172,7 @@
 
     view = v;
     if (window.CaseView) window.CaseView.init(v);
+    if (window.HSNav) window.HSNav.update();
     busy = false;
   }
 
@@ -193,6 +202,7 @@
        otherwise Contact set the hash and left the reader at the deck. */
     var mark = hash && document.getElementById(hash.slice(1));
     scrollTo(0, mark ? mark.getBoundingClientRect().top + window.scrollY : back);
+    if (window.HSNav) window.HSNav.update();
     busy = false;
 
     /* The hero was out of layout for as long as the case was open, which
@@ -237,7 +247,20 @@
   document.addEventListener("click", function (e) {
     if (plain(e) || !view || busy) return;
     var a = e.target.closest && e.target.closest("a[href]");
-    if (!a || !view.contains(a)) return;
+    var top = a && a.closest(".masthead, #menu");
+    if (!a || !(view.contains(a) || top)) return;
+
+    /* The header is the landing page's, so its section links are bare
+       hashes ("#work"), which here would only set a hash on the project's
+       address. They mean the landing page: close the view and go there. */
+    var raw = a.getAttribute("href") || "";
+    if (top && raw.charAt(0) === "#") {
+      e.preventDefault();
+      history.pushState({}, "", "/" + raw);
+      close(raw === "#hero-content" ? "" : raw);
+      if (raw === "#hero-content") scrollTo(0, 0);
+      return;
+    }
 
     var to = new URL(a.href, location.href);
     if (to.origin !== location.origin) return;
@@ -249,6 +272,10 @@
       close(to.hash);
       return;
     }
+
+    // pages that are not projects (the team page, the legal pages) have
+    // no cover to fly to, so they are simply navigated to
+    if (/^(team|about|privacy|terms|cookies)\.html$/.test(file)) return;
 
     if (/\.html$/.test(file)) {                    // another project
       e.preventDefault();

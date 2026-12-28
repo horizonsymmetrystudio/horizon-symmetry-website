@@ -85,9 +85,19 @@ window.CaseView = (function () {
     });
   }
 
+  /* On a phone the folds are above the gallery, not beside it (case.css,
+     900px). Opening one from the scroll there changed the page's height
+     over the reader's head, so everything under the finger jumped, and a
+     tap panned the page away from the words it had just opened. So on a
+     phone they are a plain list: a tap opens one in place, one is always
+     open, and nothing scrolls by itself (23 Dec 2026). */
+  var stacked = window.matchMedia && matchMedia("(max-width: 900px)");
+  function isStacked() { return !!(stacked && stacked.matches); }
+
   function sync() {
     ticking = false;
     if (panning) return;      // the pan owns the folds until it settles
+    if (isStacked()) { if (open < 0) show(0); return; }
     show(current());
   }
 
@@ -118,6 +128,16 @@ window.CaseView = (function () {
      bytes. */
   var clips = Array.prototype.slice.call(root.querySelectorAll(".shot__clip"));
   var clipWatch = null;
+
+  /* A clip with two files names them in data-src and data-src-phone; the
+     phone takes the lighter one. <source media> is not used because WebKit
+     took the large file anyway (measured 23 Dec 2026). */
+  clips.forEach(function (v) {
+    var src = v.getAttribute("data-src");
+    if (!src || v.getAttribute("src")) return;
+    var small = window.matchMedia && matchMedia("(max-width: 700px)").matches;
+    v.src = (small && v.getAttribute("data-src-phone")) || src;
+  });
 
   function start(v) {
     v.muted = true;                 // Safari reads the property, not the attribute
@@ -231,6 +251,15 @@ window.CaseView = (function () {
   folds.forEach(function (f, k) {
     f.querySelector(".fold__head").addEventListener("click", function () {
       show(k);
+      if (isStacked()) {
+        /* only if the fold that closed above it took this one off the top */
+        var head = this;
+        setTimeout(function () {
+          var top = head.getBoundingClientRect().top;
+          if (top < 96) scrollBy({ top: top - 110, behavior: still ? "auto" : "smooth" });
+        }, 520);
+        return;
+      }
       // land just past the mark, so the fold stays open once the pan lands
       panTo(Math.max(0, scrollFor(MARKS[k] + BAND + 0.01)));
     });
@@ -249,7 +278,7 @@ window.CaseView = (function () {
   function settle(root) {
     if (still) return;
 
-    var bar = root.querySelector(".bar");
+    var bar = root.querySelector(".masthead");
     if (bar) {
       bar.animate([{ opacity: 0 }, { opacity: 1 }],
         { duration: 520, delay: 60, fill: "backwards", easing: ARRIVE });

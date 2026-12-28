@@ -67,4 +67,45 @@
     if (!moved && !live && now - last < 300 && e.touches.length === 0) e.preventDefault();
     last = now;
   }, { passive: false });
+
+  /* On a touch screen nothing is copied, dragged or held down for a menu
+     (Filipp's phone rule, 6 Dec 2026). Fields stay usable, and a desktop
+     keeps its right click. */
+  if (window.matchMedia && matchMedia("(pointer: coarse)").matches) {
+    ["copy", "cut", "dragstart", "contextmenu", "selectstart"].forEach(function (type) {
+      document.addEventListener(type, function (e) {
+        var t = e.target;
+        if (t && t.nodeType === 3) t = t.parentNode;
+        if (t && t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+        e.preventDefault();
+      });
+    });
+  }
+})();
+
+/* A reload starts at the top of the page (Filipp, 26 Dec 2026: "when I reload the page, I want it always to be
+   reloaded back to the hero"). Left alone, the browser puts the page back where it was, or jumps to the section
+   named in the address (#work, after the Work link). Only a reload: a link that names a section still goes there,
+   and a step back still returns to where the page was left, because the browser's own memory is switched back on
+   once the page has loaded. Here because every page loads this file. */
+(function () {
+  "use strict";
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || null;
+  var reload = nav ? nav.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
+  if (!reload) return;
+  var h = window.history;
+  if ("scrollRestoration" in h) h.scrollRestoration = "manual";
+  if (location.hash) h.replaceState(h.state, "", location.pathname + location.search);
+  var top = function () { if (window.scrollY) scrollTo(0, 0); };
+  top();
+  addEventListener("load", function () { top(); requestAnimationFrame(top); }, { once: true });
+  /* The browser's memory comes back on only when the visitor scrolls or leaves. Safari restores late, once a
+     page has grown to the height it had (the team page did, after load), so switching it on at load let it put
+     the page back after all. */
+  var kinds = ["wheel", "touchstart", "keydown", "pointerdown", "pagehide"];
+  var auto = function () {
+    if ("scrollRestoration" in h) h.scrollRestoration = "auto";
+    kinds.forEach(function (k) { removeEventListener(k, auto, true); });
+  };
+  kinds.forEach(function (k) { addEventListener(k, auto, { capture: true, passive: true }); });
 })();

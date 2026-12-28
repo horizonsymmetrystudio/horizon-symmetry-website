@@ -18,8 +18,11 @@
 }
 
 .legal__doc {
-  max-width: 54rem;
-  margin: 0 auto;
+  /* on the left margin like every other page, the reading width it had
+     (21 Dec 2026: "all elements are lined up by that padding"); it was
+     54rem centred */
+  max-width: calc(42rem + var(--gutter) * 2);
+  margin: 0;
   padding:
     calc(var(--bar) + clamp(2.5rem, 7vh, 5rem))
     var(--gutter)
@@ -217,3 +220,19 @@
 }
 .legal__foot a:hover,
 .legal__foot a[aria-current="page"] { color: var(--ink); }
+
+/* Phone pass, 23 Dec 2026: the table becomes a list. It was wider than a
+   phone and had to be pulled sideways, with nothing saying so. */
+@media (max-width: 40rem) {
+  .legal__scroll { overflow: visible; border: 0; border-radius: 0; border-top: 1px solid var(--rule); }
+  .legal__table, .legal__table tbody, .legal__table tr, .legal__table td { display: block; }
+  .legal__table { min-width: 0; font-size: 1rem; }
+  .legal__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal__table tr { padding: 0.95rem 0; border-bottom: 1px solid var(--rule); }
+  .legal__table td { padding: 0; border: 0; }
+  .legal__table td:first-child { color: var(--ink); }
+  .legal__table td[data-th]::before { content: attr(data-th) ": "; color: var(--ink-faint); }
+}
+@media (pointer: coarse) {
+  .legal { -webkit-user-select: none; user-select: none; }
+}

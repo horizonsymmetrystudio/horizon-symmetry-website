@@ -291,18 +291,34 @@
     return o === "" ? 1 : (parseFloat(o) || 0);
   }
 
-  /* The card in front: the most lit one still on the deck. Read from the
-     deck rather than from `.is-current`, so a frame in which work.js has
-     not marked anything cannot leave the lens with nothing to sit on. */
+  /* work.js stacks the cards by distance from the front (z-index 100 in
+     front, 80 one step off), so the highest is the one you are looking at. */
+  function depth(card) {
+    return parseInt(card.style.zIndex, 10) || 0;
+  }
+
+  /* The card in front: the one stacked highest, then the most lit. Read
+     from the deck rather than from `.is-current`, so a frame in which
+     work.js has not marked anything cannot leave the lens with nothing to
+     sit on.
+     It used to be the most lit alone, and the first of a tie won. But a
+     card one step off is still fully lit (work.js only fades past one
+     step), so resting on any card but the first, the card above it tied
+     and won: the pointer was tested against a card it was not on and the
+     lens switched itself off. BIDOU, the last, never had it; the others
+     only when the deck came to them from below (26 Dec 2026). */
   function front() {
-    var best = null, top = -1;
+    var best = null, z = -Infinity, top = -1;
     for (var i = 0; i < cards.length; i++) {
       if (cards[i].style.visibility === "hidden") continue;
-      var o = litness(cards[i]);
-      if (o > top) { top = o; best = cards[i]; }
+      var d = depth(cards[i]), o = litness(cards[i]);
+      if (d > z || (d === z && o > top)) { z = d; top = o; best = cards[i]; }
     }
     return best;
   }
+
+  // the cards from the back of the stack to the front, for compositing
+  var stack = cards.map(function (c, i) { return i; });
 
   /* What a card is actually showing: the photograph once it has resolved,
      the coarse blocks while it has not. Magnifying the photograph over a
@@ -339,8 +355,11 @@
     pctx.fillRect(0, 0, TEX, TEX);
     pctx.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
 
-    for (var i = 0; i < cards.length; i++) {
-      var card = cards[i];
+    // drawn back to front, so where the glass hangs across two cards the
+    // one in front is the one on top, as on the deck
+    stack.sort(function (a, b) { return depth(cards[a]) - depth(cards[b]); });
+    for (var n = 0; n < stack.length; n++) {
+      var i = stack[n], card = cards[i];
       if (card.style.visibility === "hidden") continue;
 
       var op = litness(card);

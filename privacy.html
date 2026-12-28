@@ -22,43 +22,57 @@
 <link rel="preload" href="assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="css/styles.css?v=202610031415">
-<link rel="stylesheet" href="css/case.css?v=202609061830">
-<link rel="stylesheet" href="css/legal.css?v=202609061830">
+<link rel="stylesheet" href="css/styles.css?v=202612232145">
+<link rel="stylesheet" href="css/case.css?v=202612232145">
+<link rel="stylesheet" href="css/legal.css?v=202612232100">
 </head>
 
 <body class="case legal">
 <a class="skip-link" href="#doc">Skip to content</a>
 
-<header class="bar">
-  <a class="bar__brand" href="index.html" aria-label="Horizon Symmetry, home">
-    <img src="assets/logo-mark.png" alt="" width="1039" height="867" decoding="async">
+<!-- The same header as the landing page (21 Dec 2026): nav.js and menu.js -->
+<header class="masthead">
+  <a class="brand" href="index.html" aria-label="Horizon Symmetry, home">
+    <img class="brand__mark" src="assets/logo-mark.png" alt="" width="1039" height="867" decoding="async">
   </a>
-  <nav class="bar__nav" aria-label="Main">
+
+  <nav class="topnav" aria-label="Main">
     <a href="index.html">Home</a>
     <a href="index.html#work">Work</a>
+    <a href="event-horizon.html">Newsletter</a>
     <a href="index.html#contact">Contact</a>
   </nav>
-  <!-- The label is the only text in this link and the stylesheet hides it
-       below the phone breakpoint, which left the primary call to action
-       with no accessible name at all on a phone: a screen reader read out
-       "link" and stopped. aria-label carries the same words at every
-       width, and matches the visible text where the visible text is
-       showing. -->
-  <a class="bar__end" href="https://apply.horizonsymmetry.com" aria-label="Get in touch">
-    <span>Get in touch</span>
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 14 14 6M7 6h7v7"/>
-    </svg>
-  </a>
+
+  <div class="masthead__end">
+    <a class="login-link" href="/portal/login" aria-label="Client login"><span class="login-link__who">Client </span>login</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="burger__box" aria-hidden="true"><span></span><span></span></span>
+      <span class="burger__text">Menu</span>
+    </button>
+  </div>
 </header>
+
+<nav class="menu" id="menu" aria-label="Sections" hidden>
+  <ul class="menu__list">
+    <li><a href="index.html"><span>Home</span></a></li>
+    <li><a href="index.html#work"><span>Work</span></a></li>
+    <li><a href="event-horizon.html"><span>Newsletter</span></a></li>
+    <li><a href="https://apply.horizonsymmetry.com"><span>Start a project</span></a></li>
+    <li><a href="index.html#contact"><span>Contact</span></a></li>
+  </ul>
+
+  <div class="menu__foot">
+    <a href="https://www.linkedin.com/company/horizonsymmetry" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/horizonsymmetry" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:horizonsymmetrystudio@gmail.com">horizonsymmetrystudio@gmail.com</a>
+  </div>
+</nav>
 
 <main class="legal__doc" id="doc" tabindex="-1">
 
   <p class="legal__eyebrow">Legal</p>
   <h1 class="legal__title">Privacy Policy</h1>
-  <p class="legal__meta">Last updated 6 September 2026. This policy covers horizonsymmetry.com and the project enquiry funnel at apply.horizonsymmetry.com.</p>
+  <p class="legal__meta">Last updated 27 December 2026. This policy covers horizonsymmetry.com, its newsletter and the project enquiry funnel at apply.horizonsymmetry.com.</p>
 
   <div class="legal__summary">
     <h2>The short version</h2>
@@ -191,6 +205,20 @@
     into a contract (Article 6(1)(b) GDPR).
   </p>
 
+  <h3>The newsletter</h3>
+  <p>
+    If you sign up for Event Horizon, our weekly newsletter, we keep your email
+    address, the date you signed up and the page you signed up on. We use your
+    address only to send you the newsletter. Every issue has a link to
+    unsubscribe, and you can also reply to any issue and ask. When you
+    unsubscribe, your address is deleted from the list.
+  </p>
+  <p>
+    <strong>Purpose:</strong> sending you the newsletter you asked for.<br>
+    <strong>Legal basis:</strong> your consent (Article 6(1)(a) GDPR), which you
+    can withdraw at any time by unsubscribing.
+  </p>
+
   <h3>If you become a client</h3>
   <p>
     Once we work together we hold what the engagement needs: contact details,
@@ -207,7 +235,7 @@
   <ul>
     <li>We do not sell your personal data, and we never have.</li>
     <li>We do not share it with advertisers or data brokers.</li>
-    <li>We do not add you to a marketing list because you filled in the enquiry form. If we ever run a newsletter you will have to ask for it.</li>
+    <li>We do not add you to a marketing list because you filled in the enquiry form. The newsletter only goes to people who sign up for it themselves.</li>
     <li>We do not make decisions about you by automated means.</li>
   </ul>
 
@@ -224,11 +252,12 @@
         <tr><th scope="col">Provider</th><th scope="col">What it does</th><th scope="col">Where</th></tr>
       </thead>
       <tbody>
-        <tr><td>Vercel Inc.</td><td>Hosts the website and its request logs</td><td>United States</td></tr>
-        <tr><td>Formspree Inc.</td><td>Receives the enquiry form and forwards it to our inbox</td><td>United States</td></tr>
-        <tr><td>Google Ireland Ltd. and Google LLC</td><td>Google Workspace, our email</td><td>Ireland and United States</td></tr>
-        <tr><td>Cal.com Inc.</td><td>Handles call bookings, if you choose to make one</td><td>United States</td></tr>
-        <tr><td>Unicorn Studio</td><td>Renders the animated scene on the home page</td><td>United States</td></tr>
+        <tr><td>Vercel Inc.</td><td>Hosts the website and its request logs</td><td data-th="Where">United States</td></tr>
+        <tr><td>Formspree Inc.</td><td>Receives the enquiry form and forwards it to our inbox</td><td data-th="Where">United States</td></tr>
+        <tr><td>Google Ireland Ltd. and Google LLC</td><td>Google Workspace, our email</td><td data-th="Where">Ireland and United States</td></tr>
+        <tr><td>Notion Labs, Inc.</td><td>Our internal workspace, where enquiries and newsletter subscribers are kept</td><td data-th="Where">United States</td></tr>
+        <tr><td>Cal.com Inc.</td><td>Handles call bookings, if you choose to make one</td><td data-th="Where">United States</td></tr>
+        <tr><td>Unicorn Studio</td><td>Renders the animated scene on the home page</td><td data-th="Where">United States</td></tr>
       </tbody>
     </table>
   </div>
@@ -252,6 +281,7 @@
   <ul>
     <li><strong>Enquiries that do not become projects:</strong> up to 24 months from your last contact with us, so we can pick the conversation back up if you return. Then deleted.</li>
     <li><strong>Client records:</strong> for the life of the engagement and then for the period Spanish law requires. Commercial books and supporting documents are kept for 6 years under the Código de Comercio, and invoicing records for 4 years under the Ley General Tributaria.</li>
+    <li><strong>Newsletter subscribers:</strong> for as long as you stay subscribed. When you unsubscribe, your address is deleted from the list.</li>
     <li><strong>Email:</strong> kept while the correspondence is still live, then archived and periodically cleared.</li>
     <li><strong>Server logs:</strong> retained for a short period by our host under its own retention schedule, and not archived by us.</li>
   </ul>
@@ -316,6 +346,8 @@
 
 </main>
 
-<script src="js/lock.js?v=202609061800" defer></script>
+<script src="js/lock.js?v=202612261625" defer></script>
+<script src="js/menu.js?v=202608291318" defer></script>
+<script src="js/nav.js?v=202612212000" defer></script>
 </body>
 </html>

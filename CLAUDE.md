@@ -41,6 +41,14 @@ blocked; it was wrong.
 2026-09-25. `.vercelignore` now keeps them off the deploy; any new internal file or folder goes in
 there in the same commit, then check it 404s on the live URL.
 
+**Newsletter sign-ups (since 27 Dec 2026)** post from `js/event-horizon.js` and `js/newsletter.js` to
+`https://apply.horizonsymmetry.com/api/subscribe` (repo `hosy-onboarding`, file `api/subscribe.js`), which saves one
+row per address in the Notion table "Event Horizon Subscribers" on the HORIZON SYMMETRY page, next to L E A D S.
+It sends no email. Unsubscribing = deleting the row (the privacy page promises it). Sending the Sunday issue to the
+list is not built yet; when it is, it first emails each new address a confirm link (anyone can type anyone's
+address into the form) and sends only to confirmed rows, and every issue carries an unsubscribe link (LSSI, and the
+privacy page says so). The endpoint answers the same for new and existing addresses, so nobody can check who subscribes.
+
 ## Client space (post-purchase portal, replaces the Notion client page)
 
 Built 2026-09-26, login added 2026-09-28, private files and account emails 2026-09-29.
@@ -114,6 +122,11 @@ client. Connection steps, SQL and everyday tasks: `portal-setup/README.md`.
   which would advertise the path.
 
 ## Known open items
+- **The team page is held back (28 Dec 2026)** until its portraits stop reading as AI. `team.html`, `css/team.css`,
+  `js/team.js` and `assets/team/` are deliberately left uncommitted, so they never deploy. To ship it: commit those,
+  add `<a href="team.html">Team</a>` back to the top nav and `<li><a href="team.html"><span>Team</span></a></li>` to
+  the menu on every page (`../team.html` under `newsletter/` and `event-horizon/`), the footer link in `index.html`,
+  the about section button in `index.html` ("Meet the team", now "Get in touch" to #contact), and the `/team` sitemap entry.
 - `alley.html` and `neirion.html` exist in the repo, unlinked from the deck. Restoring them is markup.
 - KOMNATA slots 08 and 13 need real assets, slot 01 is marked "video" and none exists.
 

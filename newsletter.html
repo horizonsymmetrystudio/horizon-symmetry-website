@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Event Horizon, the Horizon Symmetry newsletter</title>
+<meta name="description" content="Every other Wednesday: what a business says before anyone reads a word, and the design worth your time that week.">
+<meta name="theme-color" content="#000000">
+
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Event Horizon, the Horizon Symmetry newsletter">
+<meta property="og:description" content="Every other Wednesday: what a business says before anyone reads a word, and the design worth your time that week.">
+<meta property="og:url" content="https://horizonsymmetry.com/newsletter">
+<meta property="og:image" content="https://horizonsymmetry.com/assets/newsletter/share.jpg">
+<meta property="og:site_name" content="Horizon Symmetry">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://horizonsymmetry.com/newsletter">
+
+<link rel="preload" href="assets/fonts/PPMondwest-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="css/styles.css?v=202612232145">
+<!-- the legal strip is shared with the case pages -->
+<link rel="stylesheet" href="css/case.css?v=202612232145">
+<link rel="stylesheet" href="css/newsletter.css?v=202612241430">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Periodical",
+  "name": "Event Horizon",
+  "url": "https://horizonsymmetry.com/newsletter",
+  "publisher": { "@type": "Organization", "name": "Horizon Symmetry", "url": "https://horizonsymmetry.com/" }
+}
+</script>
+<!-- hides what the opening animates in, for at most 2.5 s if the script is late -->
+<script>
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("n-wait");
+  setTimeout(function () { document.documentElement.classList.remove("n-wait"); }, 2500);
+}
+</script>
+</head>
+
+<!-- Built by _source/Newsletter/build.py: change it there, not here. -->
+<body class="case news">
+<a class="skip-link" href="#open">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="index.html" aria-label="Horizon Symmetry, home">
+    <img class="brand__mark" src="assets/logo-mark.png" alt="" width="1039" height="867" decoding="async">
+  </a>
+
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="newsletter.html" aria-current="page">Newsletter</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <div class="masthead__end">
+    <a class="login-link" href="/portal/login" aria-label="Client login"><span class="login-link__who">Client </span>login</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="burger__box" aria-hidden="true"><span></span><span></span></span>
+      <span class="burger__text">Menu</span>
+    </button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Sections" hidden>
+  <ul class="menu__list">
+    <li><a href="index.html"><span>Home</span></a></li>
+    <li><a href="index.html#work"><span>Work</span></a></li>
+    <li><a href="newsletter.html" aria-current="page"><span>Newsletter</span></a></li>
+    <li><a href="https://apply.horizonsymmetry.com"><span>Start a project</span></a></li>
+    <li><a href="index.html#contact"><span>Contact</span></a></li>
+  </ul>
+
+  <div class="menu__foot">
+    <a href="https://www.linkedin.com/company/horizonsymmetry" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/horizonsymmetry" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:horizonsymmetrystudio@gmail.com">horizonsymmetrystudio@gmail.com</a>
+  </div>
+</nav>
+
+<main id="open" tabindex="-1">
+
+  <!-- 1. The front page's top: the name, and a horizon of light under it (a
+          dim total eclipse, made in Gemini and upscaled 4x). Scrolling
+          raises the dark side until it has swallowed the name. -->
+  <section class="n-cross" aria-labelledby="n-title">
+    <div class="n-stage">
+      <p class="n-folio"><span>The Horizon Symmetry newsletter</span><span>Every other Wednesday</span><span>Latest issue: <time datetime="2026-12-09">9 December 2026</time></span></p>
+      <div class="n-plate"><h1 id="n-title">Event Horizon</h1></div>
+      <div class="n-disc" aria-hidden="true">
+        <img src="assets/newsletter/horizon-2400.webp?v=202612241430"
+             srcset="assets/newsletter/horizon-1200.webp?v=202612241430 1200w, assets/newsletter/horizon-2400.webp?v=202612241430 2400w, assets/newsletter/horizon-3840.webp?v=202612241430 3840w"
+             sizes="(max-width: 700px) 350vw, 183vw" alt="" width="2400" height="1340" fetchpriority="high" decoding="async">
+      </div>
+      <div class="n-welcome">
+        <p>What a business says before anyone reads a word, and the design worth
+          your time that week. One email, every other Wednesday.</p>
+        <form class="n-form" id="signup" novalidate>
+        <div class="n-form__row">
+          <input type="email" name="email" required autocomplete="email" inputmode="email"
+                 placeholder="Your email" aria-label="Your email" aria-describedby="signup-say">
+          <button class="cta" type="submit">Subscribe</button>
+        </div>
+        <p class="n-form__say" id="signup-say" aria-live="polite">Free, and used for the newsletter only.
+          <a href="privacy.html">Privacy</a></p>
+      </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The front page: the latest issue, and our own news beside it -->
+  <div class="n-front">
+    <a class="n-lead" href="newsletter/three-days-to-the-door.html">
+      <span class="n-lead__pic"><video data-clip muted loop playsinline preload="metadata" width="1280" height="960" poster="assets/newsletter/komnata-site.jpg?v=202612241430" aria-label="The KØMNATA website open on a laptop at a party"><source src="assets/newsletter/komnata-site.mp4?v=202612241430" type="video/mp4"></video></span>
+      <p class="n-meta"><span class="n-date"><time datetime="2026-12-09">9 December 2026</time></span><span>Issue 4, the latest</span><span>1 min read</span></p>
+      <h2 class="n-lead__head">Three days to the door</h2>
+      <p class="n-lead__text">KØMNATA throws parties in Madrid. In September they had a night booked, Friday the 25th at Frecuencia, and needed a site to sell it. We started on Monday. By Wednesday it was live on their own address, two days before the doors opened.</p>
+      <span class="n-link">Read the issue</span>
+    </a>
+    <section class="n-news" aria-labelledby="n-news">
+      <h2 class="n-head" id="n-news">Recent news</h2>
+      <ul>
+        <li><a class="n-brief" href="portal/login.html">
+          <span class="n-brief__pic"><img src="assets/newsletter/news-comments.jpg?v=202612241430" alt="The Files page of our client space, with an example project" width="1280" height="960" loading="lazy" decoding="async"></span><p class="n-date"><time datetime="2026-11-27">27 November 2026</time></p>
+          <h3 class="n-item">Clients can now answer right next to their files</h3>
+          <p class="n-text">Every group of files in the client space has its own conversation, so nobody has to describe a picture in an email.</p>
+        </a></li>
+        <li><a class="n-brief" href="https://cota.base44.app" target="_blank" rel="noopener">
+          <p class="n-date"><time datetime="2026-10-26">26 October 2026</time></p>
+          <h3 class="n-item">COTA, a padel club that finds you a fourth player</h3>
+          <p class="n-text">A concept club with a working booking page. We built it for the Base44 Challenge.</p>
+        </a></li>
+        <li><a class="n-brief" href="https://dont-look-away-174tpf.rive.to/?fit=contain" target="_blank" rel="noopener">
+          <p class="n-date"><time datetime="2026-10-11">11 October 2026</time></p>
+          <h3 class="n-item">Don&rsquo;t Look Away, a Halloween game</h3>
+          <p class="n-text">A night shift in a radio room, Halloween 1987. Find the keys, hold the doors shut and get out. Made in Rive for its Halloween challenge.</p>
+        </a></li>
+      </ul>
+      <a class="n-link" href="#archive">All news by date</a>
+    </section>
+  </div>
+
+  <!-- 3. What we read, in four columns. Links out, in our own words. -->
+  <section class="n-sec n-read" aria-labelledby="n-read">
+    <div class="n-sec__top">
+      <h2 class="n-head" id="n-read">Worth your time</h2>
+      <p class="n-when">Four links from the week of 21 December</p>
+    </div>
+    <ul>
+      <li><a href="https://abduzeedo.com/packaging-luso-brand-identity-bulletproof/" target="_blank" rel="noopener">
+        <h3 class="n-item">A 173-year-old water brand brings back its own character</h3>
+        <p class="n-text">Bulletproof&rsquo;s new identity for Luso, from Portugal, returns to Pureza, a figure from the brand&rsquo;s past, and puts her on the glass, the wax seal and the cases. Before you look for a new idea, check your own archive.</p>
+        <span class="n-link">Read it on Abduzeedo</span>
+      </a></li>
+      <li><a href="https://abduzeedo.com/julie-richoz-minimalist-portfolio-web-design/" target="_blank" rel="noopener">
+        <h3 class="n-item">A portfolio with two things in the header</h3>
+        <p class="n-text">Designer Julie Richoz&rsquo;s site has her name, the word Information, and a third of the screen left empty. The objects get all the attention.</p>
+        <span class="n-link">Read it on Abduzeedo</span>
+      </a></li>
+      <li><a href="https://abduzeedo.com/typography-foundry-types-releases-foundry-aeterna/" target="_blank" rel="noopener">
+        <h3 class="n-item">A plain typeface drawn to avoid looking like all the others</h3>
+        <p class="n-text">Foundry Æterna keeps the clean shapes and bends the details on a, c, g and s. It also comes with more than 290 icons that sit on the same line as the text.</p>
+        <span class="n-link">Read it on Abduzeedo</span>
+      </a></li>
+      <li><a href="https://www.creativebloq.com/features/inside-facetypes-the-free-font-site-curated-by-a-designer-for-designers" target="_blank" rel="noopener">
+        <h3 class="n-item">Free fonts, chosen by a designer</h3>
+        <p class="n-text">Tony McGuigan on how he curates FaceTypes, and on its new tool for pairing two fonts. A good place to start if your site still uses the one it came with.</p>
+        <span class="n-link">Read it on Creative Bloq</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <!-- 4. Everything, by date -->
+  <section class="n-sec n-archive" id="archive" aria-labelledby="n-archive">
+    <div class="n-sec__top">
+      <h2 class="n-head" id="n-archive">Everything by date</h2>
+      <div class="n-filter">
+        <div role="group" aria-label="Show">
+          <button type="button" data-kind="" aria-pressed="true">All</button><button type="button" data-kind="issue" aria-pressed="false">Issues</button><button type="button" data-kind="news" aria-pressed="false">Studio news</button>
+        </div>
+        <div role="group" aria-label="Month">
+          <button type="button" data-month="" aria-pressed="true">Any date</button><button type="button" data-month="2026-12" aria-pressed="false">December</button><button type="button" data-month="2026-11" aria-pressed="false">November</button><button type="button" data-month="2026-10" aria-pressed="false">October</button><button type="button" data-month="2026-09" aria-pressed="false">September</button>
+        </div>
+      </div>
+    </div>
+    <section class="n-month" data-month="2026-12" aria-label="December 2026">
+      <h3 class="n-head n-month__name">December <span>2026</span></h3>
+      <ul>
+        <li class="n-row" data-kind="issue"><a href="newsletter/three-days-to-the-door.html">
+          <time class="n-day" datetime="2026-12-09" aria-label="9 December 2026"><b>9</b>Dec</time>
+          <div>
+            <p class="n-kind">Issue 4</p>
+            <h4 class="n-item">Three days to the door</h4>
+            <p class="n-text">A party on Friday, a site started on Monday. What gets built first when there&rsquo;s no time to build everything.</p>
+            <span class="n-link">Read the issue</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/komnata-site.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="n-month" data-month="2026-11" aria-label="November 2026">
+      <h3 class="n-head n-month__name">November <span>2026</span></h3>
+      <ul>
+        <li class="n-row" data-kind="news"><a href="portal/login.html">
+          <time class="n-day" datetime="2026-11-27" aria-label="27 November 2026"><b>27</b>Nov</time>
+          <div>
+            <p class="n-kind">Studio news</p>
+            <h4 class="n-item">Clients can now answer right next to their files</h4>
+            <p class="n-text">Every group of files in the client space has its own conversation, so nobody has to describe a picture in an email.</p>
+            <span class="n-link">Go to the client space</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/news-comments.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li class="n-row" data-kind="issue"><a href="newsletter/the-booking-is-the-product.html">
+          <time class="n-day" datetime="2026-11-25" aria-label="25 November 2026"><b>25</b>Nov</time>
+          <div>
+            <p class="n-kind">Issue 3</p>
+            <h4 class="n-item">The booking is the product</h4>
+            <p class="n-text">What a booking page tells a customer before they&rsquo;ve met you.</p>
+            <span class="n-link">Read the issue</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/off-air.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li class="n-row" data-kind="issue"><a href="newsletter/real-photos-against-stock.html">
+          <time class="n-day" datetime="2026-11-11" aria-label="11 November 2026"><b>11</b>Nov</time>
+          <div>
+            <p class="n-kind">Issue 2</p>
+            <h4 class="n-item">Real photos against stock</h4>
+            <p class="n-text">Why the same business can look premium or cheap, and why the camera isn&rsquo;t the reason.</p>
+            <span class="n-link">Read the issue</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/desk.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="n-month" data-month="2026-10" aria-label="October 2026">
+      <h3 class="n-head n-month__name">October <span>2026</span></h3>
+      <ul>
+        <li class="n-row" data-kind="issue"><a href="newsletter/you-have-ten-seconds.html">
+          <time class="n-day" datetime="2026-10-28" aria-label="28 October 2026"><b>28</b>Oct</time>
+          <div>
+            <p class="n-kind">Issue 1</p>
+            <h4 class="n-item">You have ten seconds</h4>
+            <p class="n-text">The three questions every visitor asks before they read a word.</p>
+            <span class="n-link">Read the issue</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/phone.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li class="n-row" data-kind="news"><a href="https://cota.base44.app" target="_blank" rel="noopener">
+          <time class="n-day" datetime="2026-10-26" aria-label="26 October 2026"><b>26</b>Oct</time>
+          <div>
+            <p class="n-kind">Studio news</p>
+            <h4 class="n-item">COTA, a padel club that finds you a fourth player</h4>
+            <p class="n-text">A concept club with a working booking page. We built it for the Base44 Challenge.</p>
+            <span class="n-link">Open COTA</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/news-cota.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li class="n-row" data-kind="news"><a href="https://dont-look-away-174tpf.rive.to/?fit=contain" target="_blank" rel="noopener">
+          <time class="n-day" datetime="2026-10-11" aria-label="11 October 2026"><b>11</b>Oct</time>
+          <div>
+            <p class="n-kind">Studio news</p>
+            <h4 class="n-item">Don&rsquo;t Look Away, a Halloween game</h4>
+            <p class="n-text">A night shift in a radio room, Halloween 1987. Find the keys, hold the doors shut and get out. Made in Rive for its Halloween challenge.</p>
+            <span class="n-link">Play the game</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/news-dont-look-away.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li class="n-row" data-kind="news"><a href="portal/login.html">
+          <time class="n-day" datetime="2026-10-03" aria-label="3 October 2026"><b>3</b>Oct</time>
+          <div>
+            <p class="n-kind">Studio news</p>
+            <h4 class="n-item">The client space is open</h4>
+            <p class="n-text">Our clients log in to see where their project stands, what&rsquo;s ready and what happens next.</p>
+            <span class="n-link">Go to the client space</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/news-client-space.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li class="n-row" data-kind="news"><a href="https://offair.lovable.app" target="_blank" rel="noopener">
+          <time class="n-day" datetime="2026-10-02" aria-label="2 October 2026"><b>2</b>Oct</time>
+          <div>
+            <p class="n-kind">Studio news</p>
+            <h4 class="n-item">OFF AIR, an escape room that starts on its website</h4>
+            <p class="n-text">A concept booking site where the story begins before you arrive. We built it for the Lovable Challenge.</p>
+            <span class="n-link">Open OFF AIR</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/news-off-air.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="n-month" data-month="2026-09" aria-label="September 2026">
+      <h3 class="n-head n-month__name">September <span>2026</span></h3>
+      <ul>
+        <li class="n-row" data-kind="news"><a href="komnata.html">
+          <time class="n-day" datetime="2026-09-23" aria-label="23 September 2026"><b>23</b>Sep</time>
+          <div>
+            <p class="n-kind">Studio news</p>
+            <h4 class="n-item">KØMNATA is live</h4>
+            <p class="n-text">A website for a party brand in Madrid, online two days before the doors opened.</p>
+            <span class="n-link">See the project</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/komnata-nights.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li class="n-row" data-kind="news"><a href="index.html">
+          <time class="n-day" datetime="2026-09-05" aria-label="5 September 2026"><b>5</b>Sep</time>
+          <div>
+            <p class="n-kind">Studio news</p>
+            <h4 class="n-item">Our own site has its address</h4>
+            <p class="n-text">The studio&rsquo;s site moved to horizonsymmetry.com.</p>
+            <span class="n-link">Go to the home page</span>
+          </div>
+          <span class="n-row__pic"><img src="assets/newsletter/news-our-site.jpg?v=202612241430" alt="" width="1280" height="960" loading="lazy" decoding="async"></span>
+        </a></li>
+      </ul>
+    </section>
+    <p class="n-none" role="status" hidden><span></span> <button type="button" class="n-link">Show everything</button></p>
+  </section>
+
+  <!-- 5. Hosy, a black hole himself, comes up over the line -->
+  <section class="n-bye" aria-labelledby="n-bye">
+    <div class="n-bye__sky"><img src="assets/hosy/winking.png" alt="" width="501" height="501" loading="lazy" decoding="async"></div>
+    <div class="n-bye__copy">
+      <h2 class="n-head" id="n-bye">See you on a Wednesday</h2>
+      <form class="n-form" id="signup-end" novalidate>
+        <div class="n-form__row">
+          <input type="email" name="email" required autocomplete="email" inputmode="email"
+                 placeholder="Your email" aria-label="Your email" aria-describedby="signup-end-say">
+          <button class="cta" type="submit">Subscribe</button>
+        </div>
+        <p class="n-form__say" id="signup-end-say" aria-live="polite">Free, and used for the newsletter only.
+          <a href="privacy.html">Privacy</a></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="case-legal">
+    <p>
+      Horizon Symmetry is a trading name of Zencup, S.L. &middot; CIF B22569602 &middot;
+      Calle de Lagasca 63, 4A, 28001 Madrid, Spain
+    </p>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="/portal/login">Client login</a>
+      <span>&copy; 2026 Zencup, S.L.</span>
+    </nav>
+  </footer>
+</main>
+
+<script src="js/lock.js?v=202612261625" defer></script>
+<script src="js/menu.js?v=202608291318" defer></script>
+<script src="js/nav.js?v=202612212000" defer></script>
+<script src="assets/vendor/gsap/gsap.min.js?v=3.15.1" defer></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js?v=3.15.1" defer></script>
+<script src="assets/vendor/gsap/Flip.min.js?v=3.15.1" defer></script>
+<script src="assets/vendor/gsap/SplitText.min.js?v=3.15.1" defer></script>
+<script src="js/newsletter.js?v=202612271455" defer></script>
+</body>
+</html>

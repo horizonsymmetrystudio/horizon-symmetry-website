@@ -56,9 +56,9 @@
 <link rel="preload" href="assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="css/styles.css?v=202610031415">
+<link rel="stylesheet" href="css/styles.css?v=202612232145">
 <!-- loaded here only so the case layout can be measured before opening it -->
-<link rel="stylesheet" href="css/case.css?v=202609061830">
+<link rel="stylesheet" href="css/case.css?v=202612232145">
 
 <script type="application/ld+json">
 {
@@ -222,20 +222,113 @@
 <!-- Entrance loader. Held behind .is-armed, which is only ever added by the
      inline script below, so a browser with JS off never sees an overlay it
      would have no way of dismissing. aria-hidden because the page behind it
-     is fully readable to a screen reader and should not be narrated over. -->
+     is fully readable to a screen reader and should not be narrated over.
+
+     Rebuilt 22 Dec 2026 on Filipp's reference (yzavoku.com): the name sits
+     small in the middle while small stills of our work arrive one by one in
+     a ring around it, the ring widening as the page really loads. Then the
+     name gives way to the mark, and the mark flies into the header as before.
+
+     The stills are one sprite (assets/loader/ring.jpg, built by
+     _source/Loader ring/build-ring.py); --c and --r are a still's column and
+     row in it. They are written here, not made by loader.js, so the sprite
+     starts downloading with the first paint, and only when the loader is
+     armed (a display:none background is never fetched).
+
+     The mark is the real one, traced from the logo file into its four
+     pieces. The veil is the black that opens; the mark sits above it so the
+     opening never cuts through the mark on its way to the corner. -->
 <div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__veil"></div>
   <div class="loader__inner">
-    <img class="loader__mark" src="assets/logo-mark.png" alt=""
-         width="1039" height="867" fetchpriority="high" decoding="async">
-    <div class="loader__track"><span class="loader__fill"></span></div>
+    <div class="loader__ring">
+      <div class="loader__thumb"><i style="--c:0;--r:0"></i></div>
+      <div class="loader__thumb"><i style="--c:1;--r:0"></i></div>
+      <div class="loader__thumb"><i style="--c:2;--r:0"></i></div>
+      <div class="loader__thumb"><i style="--c:3;--r:0"></i></div>
+      <div class="loader__thumb"><i style="--c:4;--r:0"></i></div>
+      <div class="loader__thumb"><i style="--c:5;--r:0"></i></div>
+      <div class="loader__thumb"><i style="--c:0;--r:1"></i></div>
+      <div class="loader__thumb"><i style="--c:1;--r:1"></i></div>
+      <div class="loader__thumb"><i style="--c:2;--r:1"></i></div>
+      <div class="loader__thumb"><i style="--c:3;--r:1"></i></div>
+      <div class="loader__thumb"><i style="--c:4;--r:1"></i></div>
+      <div class="loader__thumb"><i style="--c:5;--r:1"></i></div>
+      <div class="loader__thumb"><i style="--c:0;--r:2"></i></div>
+      <div class="loader__thumb"><i style="--c:1;--r:2"></i></div>
+      <div class="loader__thumb"><i style="--c:2;--r:2"></i></div>
+      <div class="loader__thumb"><i style="--c:3;--r:2"></i></div>
+      <div class="loader__thumb"><i style="--c:4;--r:2"></i></div>
+      <div class="loader__thumb"><i style="--c:5;--r:2"></i></div>
+      <div class="loader__thumb"><i style="--c:0;--r:3"></i></div>
+      <div class="loader__thumb"><i style="--c:1;--r:3"></i></div>
+      <div class="loader__thumb"><i style="--c:2;--r:3"></i></div>
+      <div class="loader__thumb"><i style="--c:3;--r:3"></i></div>
+      <div class="loader__thumb"><i style="--c:4;--r:3"></i></div>
+      <div class="loader__thumb"><i style="--c:5;--r:3"></i></div>
+    </div>
+    <p class="loader__word">horizon symmetry</p>
+    <svg class="loader__mark" viewBox="4 4 1039 865" width="1039" height="865"
+         xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <g class="loader__pieces">
+        <path class="loader__piece" data-p="tl" d="M146.5 241.8C170.5 157.9 185.6 106.8 188.9 98.4C209.9 44.6 238 16.6 281 6.4C287.7 4.8 295.6 4.6 357.8 4.3C396 4.1 427 4.3 426.7 4.7C426.5 5.1 423.7 13.6 420.6 23.5C385.4 134.6 344.5 219.4 305.7 261.7C279 290.8 238.1 317.6 181.3 343.1C160.2 352.6 112 372 109.6 372C109.4 372 126 313.4 146.5 241.8Z"/>
+        <path class="loader__piece" data-p="tr" d="M958.5 398.2C924.4 387.4 888 375.1 869 368C781.2 334.9 721.8 301.6 687.9 266.3C651.5 228.3 616 160.6 582.8 65.5C576 45.9 563 6.2 563 4.8C563 4.3 643.8 4 742.5 4C939.9 4 931.9 3.8 951.7 10.1C981.4 19.6 1006 38.7 1023.2 65.6C1033.2 81.3 1040.1 102.1 1041.9 122.6L1042.8 132.5L1004.7 266.2C974.9 370.8 966.2 400 965 399.9C964.2 399.9 961.2 399.1 958.5 398.2Z"/>
+        <path class="loader__piece" data-p="bl" d="M113.9 867.4C73.5 861.1 36.8 834.2 18.1 797.1C11.3 783.6 6.3 765.9 5 750L4.2 740.5L32.2 642C47.6 587.8 60.5 543.2 60.9 542.7C62.1 541.5 115.7 560.4 147 573C175.4 584.5 213.3 602.3 233.5 613.8C245.7 620.7 271.5 638 281 645.6C320.9 677.7 354.5 731.5 390 820.5C395.1 833.1 400.8 848.5 405.5 862.2L407.9 869L265.2 868.9C151 868.8 120.8 868.5 113.9 867.4Z"/>
+        <path class="loader__piece" data-p="br" d="M587.5 851.8C618.4 766.8 651.9 703.2 683.9 668.7C719.4 630.5 778.5 596.6 868.5 562.8C881 558.1 924.5 543 925.5 543C925.7 543 869 742.2 864.4 757.5C860.1 771.9 853.4 788.4 846.5 801.9C831.7 830.5 811.7 850.2 787.6 860C766 868.8 763.6 869 665.9 869L581.3 869L587.5 851.8Z"/>
+      </g>
+    </svg>
   </div>
 </div>
-<script>document.getElementById("loader").classList.add("is-armed");</script>
+<!-- A loader plays on arrival from outside and on a real reload, never after
+     a click inside the site or a step back: those come in with the scene
+     already cached and would only be made to wait. Decided here, before
+     the first paint, so not one frame of it shows when it is not wanted. -->
+<script>
+(function () {
+  var l = document.getElementById("loader");
+  if (!l) return;
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+  var type = nav.type || "navigate";
+  var inside = false;
+  try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (type === "back_forward" || (type === "navigate" && inside) || /[?&]noloader\b/.test(location.search)) {
+    l.parentNode.removeChild(l);
+    return;
+  }
+  l.classList.add("is-armed");
+  document.documentElement.classList.add("ld-hold");
+})();
+</script>
+<!-- On a touch screen the hero keeps the height it arrives with: Safari's
+     toolbar folding away must not make it taller under the finger. Only
+     turning the phone measures it again. -->
+<script>
+(function () {
+  if (!window.matchMedia || !matchMedia("(pointer: coarse)").matches) return;
+  var d = document.documentElement, w = 0;
+  function fit() {
+    if (innerWidth === w) return;
+    w = innerWidth;
+    d.style.setProperty("--hero-h", innerHeight + "px");
+    d.classList.add("hero-set");
+  }
+  fit();
+  addEventListener("resize", fit);
+})();
+</script>
 
 <header class="masthead">
   <a class="brand" href="/" aria-label="Horizon Symmetry, home">
     <img class="brand__mark" src="assets/logo-mark.png" alt="" width="1039" height="867" decoding="async">
   </a>
+
+  <!-- the sections as words on a desktop; a phone keeps the menu button -->
+  <nav class="topnav" aria-label="Main">
+    <a href="#hero-content" aria-current="page">Home</a>
+    <a href="#work">Work</a>
+    <a href="event-horizon.html">Newsletter</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
   <div class="masthead__end">
     <a class="login-link" href="/portal/login" aria-label="Client login"><span class="login-link__who">Client </span>login</a>
@@ -250,8 +343,9 @@
      invisibly in front of the hero collecting clicks. -->
 <nav class="menu" id="menu" aria-label="Sections" hidden>
   <ul class="menu__list">
-    <li><a href="#hero-content"><span>Home</span></a></li>
-    <li><a href="#work"><span>Projects</span></a></li>
+    <li><a href="#hero-content" aria-current="page"><span>Home</span></a></li>
+    <li><a href="#work"><span>Work</span></a></li>
+    <li><a href="event-horizon.html"><span>Newsletter</span></a></li>
     <li><a href="https://apply.horizonsymmetry.com"><span>Start a project</span></a></li>
     <li><a href="#contact"><span>Contact</span></a></li>
   </ul>
@@ -316,7 +410,7 @@
   <!-- The stage pins to the viewport for the whole section and never moves.
        Scrolling slides the deck instead: cards rise from below, the front one
        centred and lit, its neighbours set back in depth and dimmed. -->
-  <section class="work" id="work" aria-labelledby="work-title" style="--n: 3">
+  <section class="work" id="work" aria-labelledby="work-title" style="--n: 5; --field: #13525B">
     <div class="work__track">
       <div class="work__stage">
         <div class="work__inner">
@@ -329,7 +423,7 @@
           <hr class="work__rule">
 
           <div class="work__panel">
-            <article class="project is-active" data-i="0" data-url="arcut.html">
+            <article class="project is-active" data-i="0" data-url="arcut.html" data-field="#13525B">
               <h3 class="project__name">Ar/Cut</h3>
               <div class="project__body">
                 <p>
@@ -341,7 +435,7 @@
               </div>
             </article>
 
-            <article class="project" data-i="1" data-url="crude.html">
+            <article class="project" data-i="1" data-url="crude.html" data-field="#7A3410">
               <h3 class="project__name">CRUDE</h3>
               <div class="project__body">
                 <p>
@@ -353,7 +447,7 @@
               </div>
             </article>
 
-            <article class="project" data-i="2" data-url="komnata.html">
+            <article class="project" data-i="2" data-url="komnata.html" data-field="#33266E">
               <h3 class="project__name">KOMNATA</h3>
               <div class="project__body">
                 <p>
@@ -362,6 +456,30 @@
                   events: poster series, DJ lineups, teasers, and the Broadcast Night identity.
                 </p>
                 <p class="project__services">Social · Event design · Art direction</p>
+              </div>
+            </article>
+
+            <article class="project" data-i="3" data-url="legallens.html" data-field="#1F3BCC">
+              <h3 class="project__name">LegalLens</h3>
+              <div class="project__body">
+                <p>
+                  LegalLens explains a rental contract before you sign it. We built every
+                  surface it has: the logo and brand book, the website in English and
+                  Spanish, and every screen of the app, from the upload to the report.
+                </p>
+                <p class="project__services">Identity · Web · Product</p>
+              </div>
+            </article>
+
+            <article class="project" data-i="4" data-url="bidou.html" data-field="#7D1A20">
+              <h3 class="project__name">BIDOU</h3>
+              <div class="project__body">
+                <p>
+                  BIDOU makes detachable statement collars. For its December campaign we
+                  shot the collars on models in three colour chapters and on their own in
+                  the studio, and cut the reel that introduces the brand.
+                </p>
+                <p class="project__services">Photography · Art direction · Reel</p>
               </div>
             </article>
           </div>
@@ -403,6 +521,16 @@
               <img src="assets/work/komnata.jpg?v=202609031300" alt="KOMNATA"
                    width="1600" height="1000" decoding="async">
             </a>
+            <a class="card" data-i="3" href="legallens.html"
+               aria-label="Open the LegalLens case study">
+              <img src="assets/work/legallens.jpg?v=202612241950" alt="LegalLens"
+                   width="1600" height="1000" decoding="async">
+            </a>
+            <a class="card" data-i="4" href="bidou.html"
+               aria-label="Open the BIDOU case study">
+              <img src="assets/work/bidou.jpg?v=202612261300" alt="BIDOU"
+                   width="1600" height="1000" decoding="async">
+            </a>
           </div>
         </div>
 
@@ -442,8 +570,8 @@
           investors and first customers long before a company looks the part.
         </p>
 
-        <!-- Points at the footer until the about page is finished. Put
-             "about.html" and the old label back to restore it. -->
+        <!-- The team page (team.html) is held back until its portraits are
+             final (28 Dec 2026); until then this goes to contact, as before. -->
         <div class="about__action">
           <a class="cta" href="#contact">
             <span class="cta__label">Get in touch</span>
@@ -476,6 +604,7 @@
           <li><a href="#hero-content">Home</a></li>
           <li><a href="https://cal.com/horizon-symmetry" target="_blank" rel="noopener">Meeting</a></li>
           <li><a href="#work">Projects</a></li>
+          <li><a href="event-horizon.html">Newsletter</a></li>
           <li><a href="https://apply.horizonsymmetry.com">Start a project</a></li>
           <li><a href="#contact">Contact us</a></li>
         </ul>
@@ -532,15 +661,16 @@ if (getComputedStyle(document.querySelector(".hero__scene")).display !== "none")
 !function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.2.8/dist/unicornStudio.umd.js",i.integrity="sha384-zq7Do6iKKQcd7t/8ws0FKTzJRQ+jx40/HP4kmb/1ynIrrD4Aplhnl7/7P4a79RQ+",i.crossOrigin="anonymous",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();
 }
 </script>
-<script src="js/loader.js?v=202609171420" defer></script>
-<script src="js/lock.js?v=202609060900" defer></script>
+<script src="js/loader.js?v=202612221400" defer></script>
+<script src="js/lock.js?v=202612261625" defer></script>
 <script src="js/hero.js?v=202608291318" defer></script>
 <script src="js/menu.js?v=202608291318" defer></script>
-<script src="js/work.js?v=202609061845" defer></script>
-<script src="js/lens.js?v=202608291318" defer></script>
+<script src="js/nav.js?v=202612212000" defer></script>
+<script src="js/work.js?v=202612232100" defer></script>
+<script src="js/lens.js?v=202612261610" defer></script>
 <!-- the case view is opened in place, so its behaviour lives here too -->
-<script src="js/case.js?v=202609061945" defer></script>
-<script src="js/handoff.js?v=202609061930" defer></script>
+<script src="js/case.js?v=202612232100" defer></script>
+<script src="js/handoff.js?v=202612212000" defer></script>
 <script src="js/about.js?v=202608291318" defer></script>
 <script src="js/mesh.js?v=202608291318" defer></script>
 </body>

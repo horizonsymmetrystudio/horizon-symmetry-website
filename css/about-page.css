@@ -9,7 +9,9 @@
 .studio {
   --measure: 62ch;
   max-width: 1180px;
-  margin-inline: auto;
+  /* on the left margin, not centred (21 Dec 2026: "all elements are lined
+     up by that padding") */
+  margin-inline: 0;
   padding:
     calc(var(--bar) + clamp(3rem, 9vh, 7rem))
     var(--gutter)

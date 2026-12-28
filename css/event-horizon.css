@@ -1,0 +1,367 @@
+/* Event Horizon, the overview (event-horizon.html). The issue pages are Stas's and use his own stylesheet,
+   copied unchanged to css/event-horizon-issue.css.
+   Since 24 Dec 2026, 18:36 (Filipp: "leave this as the beginning of Event Horizon"), the page opens with the
+   top of the newsletter's front page, its rules moved here from css/newsletter.css (the n- classes, the block
+   "The opening" below). Then Stas's layout, drawn with the site's own pieces: tokens, fonts, the masthead and
+   the .cta come from styles.css. Everything of ours here is prefixed eh-.
+   One typeface for headings (the pixel face), the body sans for everything else. Violet marks dates,
+   underlines links and lies as two soft fields (behind the latest issue, rising under the footer), eased like
+   the fields of the projects section on the home page. The rules for an issue page further down (eh-story,
+   eh-toc, eh-take, eh-next) are no longer used by any page. */
+
+.eh-page { background: var(--void); }
+
+.eh-root {
+  --line: rgba(255, 255, 255, 0.18);
+  --line-hi: rgba(255, 255, 255, 0.5);
+  --eh-text: clamp(1.02rem, 1.15vw, 1.125rem);
+  overflow-x: clip;
+  color: var(--ink);
+}
+.eh-root :is(h1, h2, h3, p, ol, figure) { margin: 0; }
+.eh-root :is(h1, h2, h3) { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; color: var(--ink); text-wrap: balance; }
+.eh-root p { text-wrap: pretty; }
+.eh-root ol { padding: 0; list-style: none; }
+.eh-root a { color: inherit; text-decoration: none; }
+.eh-root time { color: var(--violet-hot); white-space: nowrap; }
+.eh-wrap { position: relative; }   /* the gutter is the only margin, as in the opening above it */
+
+/* The ovals each header word carries are for the landing page's stars. */
+.eh-page .masthead .topnav::before,
+.eh-page .masthead .login-link::before,
+.eh-page .masthead .burger::before { opacity: 0; }
+
+/* A link in the copy: the header's violet bar under it, the words turn violet on hover. */
+.eh-link {
+  text-decoration: underline;
+  text-decoration-color: var(--violet);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.12s linear;
+}
+.eh-root a.eh-link:hover,
+.eh-root a:hover .eh-link { color: var(--violet-hot); }
+
+/* .cta waits for the landing page's entrance; here it is there from the start. */
+.eh-root .cta { flex: none; height: 48px; padding: 0 1.8rem; opacity: 1; transform: none; transition-delay: 0s; }
+.eh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; }
+.eh-actions .eh-link { font-size: 15px; font-weight: 500; }
+
+/* Pictures: square, a hairline round the edge, cropped to one shape per place. */
+.eh-pic { display: block; overflow: hidden; outline: 1px solid var(--line); outline-offset: -1px; aspect-ratio: 3 / 2; background: #0b0b0b; }
+.eh-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.eh-pic--wide { aspect-ratio: 16 / 9; }
+
+/* (the old opening, .eh-hero and the turned eclipse, is in _source/Versions/Event Horizon, before the newsletter hero
+   and Stas's issue page (24 Dec 2026)/) */
+
+/* the issue's opening: no light, the title and what it holds */
+.eh-hero--issue { padding-bottom: clamp(3.5rem, 8vh, 5rem); }
+.eh-hero--issue .eh-wrap { gap: 1.6rem; }
+.eh-hero--issue h1 { max-width: 15em; font-size: clamp(2.9rem, 6.4vw, 6.25rem); line-height: 0.98; }
+.eh-back { display: inline-flex; align-items: center; gap: 0.6rem; align-self: flex-start; min-height: 44px; font-size: 15px; color: var(--ink-dim); transition: color 0.12s linear; }
+.eh-root a.eh-back:hover { color: var(--violet-hot); }
+.eh-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; font-size: 15px; color: var(--ink-faint); }
+
+/* ---------- the overview ---------- */
+.eh-section { padding: 0 var(--gutter) clamp(5rem, 12vh, 7.5rem); }
+.eh-section .eh-wrap { display: flex; flex-direction: column; gap: 2rem; }
+.eh-section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line-hi); font-size: var(--eh-text); color: var(--ink-faint); }
+.eh-section__head h2 { font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; }
+
+/* the latest issue, one big block as on the Street Review: its picture, then when, its title, what is
+   in it and one link. The numbered list of stories went ("three more stories... what are three more
+   stories?"): the issue page keeps its contents. */
+.eh-section--latest { position: relative; isolation: isolate; }
+.eh-section--latest::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -16vw;
+  top: -14%;
+  width: 78vw;
+  height: 128%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(155, 59, 224, 0.240) 0%, rgba(155, 59, 224, 0.234) 10%, rgba(155, 59, 224, 0.217) 20%, rgba(155, 59, 224, 0.191) 30%, rgba(155, 59, 224, 0.157) 40%, rgba(155, 59, 224, 0.120) 50%, rgba(155, 59, 224, 0.083) 60%, rgba(155, 59, 224, 0.049) 70%, rgba(155, 59, 224, 0.023) 80%, rgba(155, 59, 224, 0.006) 90%, rgba(155, 59, 224, 0.000) 100%);
+}
+.eh-latest { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
+.eh-pic--lead { aspect-ratio: 4 / 3; }
+.eh-latest__text { display: flex; flex-direction: column; gap: 1.4rem; }
+.eh-latest h3 { font-size: clamp(2.3rem, 3.6vw, 3.4rem); line-height: 1.02; transition: color 0.12s linear; }
+.eh-latest:hover h3 { color: var(--violet-hot); }
+.eh-latest__desc { max-width: 34rem; font-size: var(--eh-text); line-height: 1.6; color: var(--ink-dim); }
+.eh-latest__more { margin-top: 0.4rem; font-size: 15px; font-weight: 500; }
+.eh-root li > span { flex: none; min-width: 1.6em; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+/* all issues: a topic and the order, as plain words; the chosen one carries the violet underline */
+.eh-section__head--all { align-items: center; }
+.eh-sort, .eh-filter__b {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-dim);
+  font: 500 15px/1.2 var(--body);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+  transition: color 0.12s linear;
+}
+.eh-sort:hover, .eh-filter__b:hover { color: var(--violet-hot); }
+.eh-filter { display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin-top: -1rem; }
+.eh-filter__b[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--violet); }
+.eh-tile[hidden] { display: none; }
+.eh-empty { font-size: var(--eh-text); color: var(--ink-faint); }
+.eh-empty[hidden] { display: none; }
+
+.eh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 3rem clamp(1.5rem, 2.4vw, 2.5rem); }
+.eh-tile { display: flex; flex-direction: column; gap: 0.7rem; }
+.eh-tile .eh-pic { margin-bottom: 0.5rem; }
+.eh-tile__meta { display: flex; gap: 1rem; font-size: 15px; color: var(--ink-faint); }
+.eh-tile h3 { font-size: clamp(1.45rem, 1.8vw, 1.7rem); line-height: 1.12; transition: color 0.12s linear; }
+.eh-tile:hover h3 { color: var(--violet-hot); }
+.eh-tile p { font-size: 15px; color: var(--ink-faint); }
+
+/* ---------- an issue ---------- */
+.eh-main { padding: 0 var(--gutter) clamp(4rem, 10vh, 6rem); }
+.eh-article { max-width: 36rem; margin: 0 auto; }   /* at most about 80 characters a line, measured at 1280 and 1920 */
+.eh-intro { margin-bottom: 3rem !important; font-size: clamp(1.25rem, 1.6vw, 1.4rem); line-height: 1.55; color: var(--ink); }
+
+.eh-toc { margin-bottom: 5rem; }
+.eh-toc h2 { margin-bottom: 0.9rem; font-family: var(--body); font-size: clamp(1.15rem, 1.4vw, 1.3rem); }
+.eh-toc ol { font-size: var(--eh-text); line-height: 1.4; }
+.eh-toc li { border-top: 1px solid var(--line); }
+.eh-toc li:last-child { border-bottom: 1px solid var(--line); }
+.eh-toc a { display: flex; gap: 1rem; padding: 0.85rem 0; color: var(--ink-dim); transition: color 0.12s linear; }
+.eh-toc a:hover { color: var(--violet-hot); }
+
+.eh-story { margin-bottom: 4.5rem; font-size: var(--eh-text); line-height: 1.7; color: var(--ink-dim); scroll-margin-top: calc(var(--head) + 1.5rem); }
+.eh-story + .eh-story { padding-top: 4rem; border-top: 1px solid var(--line-hi); }
+.eh-story h2 { margin-bottom: 1.8rem; font-size: clamp(2rem, 3.2vw, 2.6rem); line-height: 1.06; }
+.eh-story figure { margin-bottom: 1.9rem; }
+.eh-story figcaption { margin-top: 0.6rem; font-size: 14px; color: var(--ink-faint); }
+.eh-story > p { margin-bottom: 1.3rem; }
+
+/* our take: the studio's view, set apart by a hairline and the heading face, not a box */
+.eh-take { margin: 2.4rem 0 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.eh-take h3 { margin-bottom: 0.6rem; font-family: var(--body); font-size: clamp(1.15rem, 1.4vw, 1.3rem); }
+.eh-take p { font-size: clamp(1.12rem, 1.35vw, 1.25rem); line-height: 1.6; color: var(--ink); }
+.eh-sources { font-size: 14px; color: var(--ink-faint); }
+
+.eh-signoff { padding-top: 2.5rem; border-top: 1px solid var(--line-hi); font-size: var(--eh-text); line-height: 1.7; color: var(--ink-dim); }
+.eh-signoff p + p { margin-top: 0.8rem; font-size: 14px; color: var(--ink-faint); }
+
+.eh-next { padding: clamp(4rem, 10vh, 6rem) var(--gutter); }
+.eh-next .eh-wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-top: 2.5rem; border-top: 1px solid var(--line-hi); }
+.eh-next__text { display: flex; flex-direction: column; gap: 0.9rem; }
+.eh-next h2 { font-size: clamp(2.3rem, 4.5vw, 3.75rem); line-height: 1; }
+.eh-next p { font-size: var(--eh-text); color: var(--ink-dim); }
+
+/* ---------- the footer ---------- */
+.eh-foot { position: relative; isolation: isolate; padding: 0 var(--gutter) 3rem; }
+/* violet rising from the bottom edge, lower left, where Stas had his red */
+.eh-foot::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -30vw;
+  bottom: 0;
+  width: 110vw;
+  height: 85vh;   /* it reaches up from the bottom edge, never below it (below, it made the page longer) */
+  pointer-events: none;
+  background: radial-gradient(farthest-side at 50% 100%, rgba(155, 59, 224, 0.260) 0%, rgba(155, 59, 224, 0.254) 10%, rgba(155, 59, 224, 0.235) 20%, rgba(155, 59, 224, 0.206) 30%, rgba(155, 59, 224, 0.170) 40%, rgba(155, 59, 224, 0.130) 50%, rgba(155, 59, 224, 0.090) 60%, rgba(155, 59, 224, 0.054) 70%, rgba(155, 59, 224, 0.025) 80%, rgba(155, 59, 224, 0.006) 90%, rgba(155, 59, 224, 0.000) 100%);
+}
+.eh-foot__cols { display: flex; flex-wrap: wrap; gap: 2.5rem 5rem; padding-top: 2.2rem; border-top: 1px solid var(--line-hi); }
+.eh-foot h2 { flex: 1 1 20rem; font-size: clamp(1.8rem, 2.4vw, 2.1rem); }
+.eh-foot__col { flex: 0 1 16rem; display: flex; flex-direction: column; gap: 0.75rem; font-size: 15px; }
+.eh-foot__col h3 { margin-bottom: 0.2rem; font-family: var(--body); font-size: 15px; color: var(--ink-faint); }
+.eh-foot__col a, .eh-foot__legal a { transition: color 0.12s linear; }
+.eh-foot__col a:hover, .eh-foot__legal a:hover { color: var(--violet-hot); }
+.eh-foot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: 3rem; font-size: 14px; color: var(--ink-faint); }
+.eh-foot__legal nav { display: flex; gap: 1.5rem; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .eh-latest { grid-template-columns: minmax(0, 1fr); }
+  .eh-section--latest::before { left: -40vw; width: 150vw; }
+}
+@media (max-width: 600px) {
+  .eh-actions { flex-direction: column; align-items: stretch; }
+  .eh-actions .cta { justify-content: center; }
+  .eh-actions .eh-link { align-self: flex-start; }
+  .eh-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- The opening ----------
+   The top of the newsletter's front page, as it was on newsletter.html, moved here from css/newsletter.css
+   (24 Dec 2026). The same rules with the .news scope swapped for the opening's own (.n-cross); every size and
+   colour is the newsletter's. The scroll (js/event-horizon.js) raises the dark side until it swallows the name. */
+.n-cross {
+  --n-text: clamp(1.02rem, 1.15vw, 1.15rem);
+  --line-hi: rgba(255, 255, 255, 0.6);
+  background: #000;
+}
+.n-cross :is(h1, p) { margin: 0; }
+.n-cross p { text-wrap: pretty; }
+.n-cross time { white-space: nowrap; }
+.n-anim .n-cross::after { content: ""; display: block; height: 85svh; }   /* the scroll the crossing takes */
+
+.n-stage {
+  --lift: 1.8rem;                   /* more room under the nav (Filipp, 25 Dec 2026); the whole opening moves down by it */
+  --drop: clamp(3.5rem, 7svh, 5rem);   /* the planet alone, lower, nearer the sign-up line (Filipp, 26 Dec 2026) */
+  --r: 130vw;                       /* the horizon's radius: the picture (0.7958 of it) is always wider than the window */
+  --apex: calc(clamp(25rem, 47svh, 31rem) + var(--lift) + var(--drop));     /* where its top edge sits */
+  position: relative;
+  min-height: max(100svh, 45rem);
+  padding: calc(var(--head) + 0.6rem + var(--lift)) var(--gutter) 0;
+  overflow: hidden;
+  background: #000;
+}
+.n-anim .n-stage { position: sticky; top: var(--over, 0px); }
+
+.n-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line-hi);
+  font-size: var(--n-text);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.n-folio time { color: var(--violet-hot); }
+
+/* "Event Horizon" is 5.9em wide in Mondwest, so 5.92 fills the column. No
+   kerning: the letters are cut apart for the scroll and would lose it. */
+.n-plate { container-type: inline-size; margin-top: clamp(0.4rem, 1.6vh, 1.2rem); }
+.n-plate h1 { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; color: var(--ink); font-size: calc(100cqi / 5.92); line-height: 1.02; white-space: nowrap; font-kerning: none; text-wrap: nowrap; }
+.n-plate h1 > * { transform-origin: 50% 0; will-change: transform; }
+
+/* The planet, from _source/Event Horizon/build-opening.py (25 Dec 2026), which prints these numbers: the picture's
+   width and the horizon's height in it, in horizon radii, and where the solid black starts under the lit band.
+   js/event-horizon.js reads them too. */
+.n-disc {
+  --kw: 0.7958;
+  --kt: 0.2316;
+  --kin: 0.9494;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--apex) - var(--r) * var(--kt));
+  width: calc(var(--r) * var(--kw));
+  margin-left: calc(var(--r) * var(--kw) / -2);
+  transform-origin: 50% 51.13%;      /* the top of the horizon inside the picture */
+  pointer-events: none;
+  will-change: transform;
+}
+.n-disc img { display: block; width: 100%; height: auto; max-width: none; }
+/* the picture stops inside the disc; under it, more of the dark */
+.n-disc::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% - 1px);
+  height: 120vh;
+  background: #000;
+}
+
+.n-welcome {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(2rem, 6svh, 3.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.n-welcome > p { font-size: clamp(1.15rem, 1.5vw, 1.5rem); line-height: 1.45; color: var(--ink); max-width: 26em; }
+
+/* before the script has set the opening up */
+.n-wait .n-plate, .n-wait .n-disc, .n-wait .n-welcome { opacity: 0; }
+
+/* signing up */
+.n-form__row { display: flex; align-items: center; gap: 1rem; }
+.n-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 30em;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  -webkit-user-select: text;
+          user-select: text;
+  transition: border-color 0.12s linear;
+}
+.n-form input::placeholder { color: rgba(255, 255, 255, 0.62); }
+.n-form input:hover { border-color: rgba(255, 255, 255, 0.7); }
+.n-form input:focus { outline: 2px solid var(--violet-hot); outline-offset: 2px; }
+.n-form input[aria-invalid="true"] { border-color: var(--violet-hot); }
+/* .cta is drawn as a link that waits for the landing page's entrance. Here it is a button, there from the start. */
+.eh-root .n-form .cta {
+  flex: none;
+  height: 48px;
+  padding: 0 1.8rem;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.n-form__say {
+  min-height: 1.6em;
+  margin-top: 0.9rem !important;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.74);
+}
+.eh-root .n-form__say a { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+.n-form__say.is-told { color: var(--violet-hot); }
+
+/* the latest issue comes after the crossing, with the newsletter's room above its first line */
+.eh-section--latest { padding-top: clamp(3rem, 9vh, 6rem); }
+/* ...and rides up over the dark while it finishes, so there is never a screen of black (Filipp, 25 Dec 2026:
+   "I am on the black screen for too long"). It enters once the sign-up line has gone. */
+.n-anim .eh-section--latest { z-index: 1; margin-top: -50svh; }
+
+@media (max-width: 900px) {
+  .n-welcome { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .n-stage { --apex: calc(clamp(20rem, 44svh, 27rem) + var(--lift) + var(--drop)); }
+}
+@media (max-width: 700px) {
+  .n-folio { gap: 0.8rem; }
+  .n-stage .n-folio span:nth-child(2) { display: none; }
+  .n-stage .n-folio span:first-child { max-width: 9.5em; }
+  .n-folio span:last-child { text-align: right; }
+  .n-stage .n-folio { font-size: 1rem; align-items: end; }
+  .n-stage .n-folio span:last-child { max-width: 9em; }
+
+  /* the name on two lines: "Horizon" is 3.34em wide */
+  .n-plate h1 { font-size: calc(100cqi / 3.36); line-height: 0.92; white-space: normal; text-wrap: wrap; }
+  .n-stage {
+    --lift: 0px;                    /* the phone layout keeps its measured room */
+    --drop: 0px;
+    --r: max(170vw, 62svh);
+    --apex: calc(var(--head) + 5.2rem + (100vw - var(--gutter) * 2) * 0.62);
+    min-height: max(100svh, 44rem);
+  }
+  .n-welcome { bottom: 1.6rem; }
+
+  .n-form__row { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+  .n-form input { flex: none; }
+  .eh-root .n-form .cta { justify-content: center; }
+}
+/* Phone pass, 23 Dec 2026 (newsletter). The dark crosses in less scroll and the latest issue
+   comes up while it does, so a thumb never passes through a screen of black. */
+@media (max-width: 700px), (pointer: coarse) and (max-height: 520px) {
+  .n-anim .n-cross::after { height: 60svh; }
+  .n-anim .eh-section--latest { position: relative; z-index: 1; margin-top: -44svh; }
+}
+@media (max-width: 350px) {
+  .n-stage .n-folio { font-size: 0.875rem; }   /* two lines, or the name sinks into the rim */
+}

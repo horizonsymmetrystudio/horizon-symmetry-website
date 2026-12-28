@@ -1,0 +1,501 @@
+/* ===================================================================
+   Horizon Symmetry: Event Horizon, the newsletter
+   v2, 23 Dec 2026: a newspaper's front page (the grammar of The Street
+   Review: nameplate, dated line, lead with a news column, archive).
+
+   Two kinds of page share this file: newsletter.html (the front) and the
+   issues in newsletter/. Tokens, fonts, the header and the .cta come from
+   styles.css; the legal strip from case.css.
+
+   Sizes, one per level: --n-title a page's title, --n-lead the lead's
+   headline, --n-head a section, --n-item a thing in a list, --n-text to
+   read. The nameplate is artwork and fills the column.
+   Violet has one job in the text: it marks dates.
+   =================================================================== */
+
+.news {
+  --n-title: clamp(2.7rem, 5.6vw, 5.4rem);
+  --n-lead:  clamp(2.5rem, 4.7vw, 4.6rem);
+  --n-head:  clamp(1.9rem, 3vw, 2.8rem);
+  --n-item:  clamp(1.25rem, 1.5vw, 1.5rem);
+  --n-text:  clamp(1.02rem, 1.15vw, 1.15rem);
+  --n-gap:   clamp(6rem, 18vh, 11rem);
+  --line:    rgba(255, 255, 255, 0.22);
+  --line-hi: rgba(255, 255, 255, 0.6);
+}
+
+.news h1, .news h2, .news h3, .news h4, .news p, .news ul, .news ol { margin: 0; }
+.news main ul, .news main ol { padding: 0; list-style: none; }
+.news p { text-wrap: pretty; }
+.news main img, .news main video { display: block; width: 100%; height: auto; }
+
+/* The ovals each header word carries are for the landing page's stars; over
+   the light here they show as black pills. The shade comes with the scroll. */
+.news .masthead .topnav::before,
+.news .masthead .login-link::before,
+.news .masthead .burger::before { opacity: 0; }
+
+.n-title, .n-head, .n-lead__head, .n-plate h1 {
+  font-family: var(--pixel);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.n-title { font-size: var(--n-title); line-height: 1; text-wrap: balance; }
+.n-head  { font-size: var(--n-head);  line-height: 1.08; text-wrap: balance; }
+.n-item  {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: var(--n-item);
+  line-height: 1.28;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  text-wrap: balance;
+  transition: color 0.12s linear;
+}
+.n-text { font-size: var(--n-text); line-height: 1.6; color: var(--ink-dim); }
+.n-when, .n-kind { font-size: var(--n-text); line-height: 1.5; color: var(--ink-faint); }
+.n-date { font-size: var(--n-text); line-height: 1.5; color: var(--violet-hot); }
+
+/* A link inside the copy. The bar under it is the one the header uses. */
+.n-link {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--n-text);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--violet);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.12s linear;
+}
+p .n-link { display: inline; font-size: inherit; }
+
+/* one hover on the whole page: the words turn violet */
+.n-link:hover,
+.news a:hover .n-item,
+.news a:hover .n-link,
+.n-lead:hover .n-lead__head { color: var(--violet-hot); }
+.n-lead__head { transition: color 0.12s linear; }
+
+/* ---------- 1. the nameplate and the horizon ------------------------ */
+
+.n-stage {
+  --r: max(63vw, 66svh);            /* the dark disc's radius */
+  --apex: clamp(25rem, 47svh, 31rem);     /* where its top edge sits */
+  position: relative;
+  min-height: max(100svh, 45rem);
+  padding: calc(var(--head) + 0.6rem) var(--gutter) 0;
+  overflow: hidden;
+  background: #000;
+}
+.n-cross { background: #000; }
+.n-anim .n-cross::after { content: ""; display: block; height: 85svh; }   /* the scroll the crossing takes */
+.n-anim .n-stage { position: sticky; top: var(--over, 0px); }
+
+.n-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line-hi);
+  font-size: var(--n-text);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.n-folio time { color: var(--violet-hot); }
+.news time { white-space: nowrap; }
+
+/* "Event Horizon" is 5.9em wide in Mondwest, so 5.92 fills the column. No
+   kerning: the letters are cut apart for the scroll and would lose it. */
+.n-plate { container-type: inline-size; margin-top: clamp(0.4rem, 1.6vh, 1.2rem); }
+.n-plate h1 { font-size: calc(100cqi / 5.92); line-height: 1.02; white-space: nowrap; font-kerning: none; }
+.n-plate h1 > * { transform-origin: 50% 0; will-change: transform; }
+
+.n-disc {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--apex) - var(--r) * 0.62);
+  width: calc(var(--r) * 2.9);
+  margin-left: calc(var(--r) * -1.45);
+  transform-origin: 50% 38.27%;      /* the disc's top edge inside the picture */
+  pointer-events: none;
+  will-change: transform;
+}
+/* the picture stops at the disc's centre; under it, more of the dark */
+.n-disc::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% - 1px);
+  height: 120vh;
+  background: #000;
+}
+
+.n-welcome {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(2rem, 6svh, 3.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.n-welcome > p { font-size: clamp(1.15rem, 1.5vw, 1.5rem); line-height: 1.45; color: var(--ink); max-width: 26em; }
+
+/* before the script has set the opening up */
+.n-wait .n-plate, .n-wait .n-disc, .n-wait .n-welcome { opacity: 0; }
+
+/* ---------- signing up ---------------------------------------------- */
+
+.n-form__row { display: flex; align-items: center; gap: 1rem; }
+.n-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 30em;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  -webkit-user-select: text;
+          user-select: text;
+  transition: border-color 0.12s linear;
+}
+.n-form input::placeholder { color: rgba(255, 255, 255, 0.62); }
+.n-form input:hover { border-color: rgba(255, 255, 255, 0.7); }
+.n-form input:focus { outline: 2px solid var(--violet-hot); outline-offset: 2px; }
+.n-form input[aria-invalid="true"] { border-color: var(--violet-hot); }
+
+/* .cta is drawn as a link that waits for the landing page's entrance.
+   Here it is a button, and it is there from the start. */
+.news .cta {
+  flex: none;
+  height: 48px;
+  padding: 0 1.8rem;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.n-form__say {
+  min-height: 1.6em;
+  margin-top: 0.9rem !important;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.74);
+}
+.n-form__say a { color: inherit; text-underline-offset: 0.25em; }
+.n-form__say.is-told { color: var(--violet-hot); }
+
+/* ---------- 2. the front page --------------------------------------- */
+
+.n-front {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(3rem, 6vw, 6rem);
+  padding: clamp(3rem, 9vh, 6rem) var(--gutter) 0;
+}
+.n-anim .n-front { margin-top: -44svh; }
+
+.n-lead { display: block; color: inherit; text-decoration: none; }
+.n-lead__pic { display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.news main .n-lead__pic video, .news main .n-lead__pic img { height: 100%; object-fit: cover; object-position: 50% 30%; }
+.n-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 1.4rem !important; font-size: var(--n-text); line-height: 1.5; color: var(--ink-faint); }
+.n-lead__head { margin-top: 0.7rem !important; font-size: var(--n-lead); line-height: 1.02; }
+/* two columns and a drop cap: a front page's opening lines */
+.n-lead__text {
+  margin-top: 1.5rem !important;
+  columns: 2;
+  column-gap: clamp(1.6rem, 2.6vw, 2.6rem);
+  font-size: var(--n-text);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.86);
+}
+.n-lead__text::first-letter, .n-body__open::first-letter {
+  float: left;
+  margin: 0.05em 0.11em 0 0;
+  font-family: var(--pixel);
+  font-size: 4.25em;
+  line-height: 0.76;
+  color: var(--ink);
+}
+.n-lead .n-link { margin-top: 1.3rem; }
+
+.n-news { position: relative; align-self: start; padding-left: clamp(1.5rem, 3vw, 3rem); }
+.n-news::before {                     /* the column rule, drawn by the scroll */
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transform: scaleY(var(--drawn, 1));
+  transform-origin: 0 0;
+}
+.n-news ul { margin-top: 1.4rem; border-top: 1px solid var(--line-hi); }
+.n-news li + li { border-top: 1px solid var(--line); }
+.n-brief { display: block; padding: 1.3rem 0 1.5rem; color: inherit; text-decoration: none; }
+.n-brief__pic { display: block; outline: 1px solid var(--line); outline-offset: -1px; margin-bottom: 1rem; overflow: hidden; aspect-ratio: 4 / 3; }
+.n-brief .n-item { margin-top: 0.25rem; }
+.n-brief .n-text { margin-top: 0.45rem; }
+.n-news > .n-link { margin-top: 0.3rem; }
+
+/* ---------- 3. worth your time: four columns ------------------------ */
+
+.n-sec { padding: var(--n-gap) var(--gutter) 0; }
+.n-sec__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line-hi);
+}
+.n-read ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; }
+.n-read li { position: relative; padding: 1.8rem clamp(1.2rem, 1.9vw, 1.9rem) 0.5rem; }
+.n-read li:first-child { padding-left: 0; }
+.n-read li:last-child  { padding-right: 0; }
+.n-read li + li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 1.8rem; bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transform: scaleY(var(--drawn, 1));
+  transform-origin: 0 0;
+}
+.n-read li a { display: block; color: inherit; text-decoration: none; }
+.n-read .n-text { margin-top: 0.8rem; }
+.n-read .n-link { margin-top: 1rem; }
+
+/* ---------- 4. everything by date ----------------------------------- */
+
+.n-archive { scroll-margin-top: 0; }
+.n-archive .n-sec__top { align-items: end; }
+.n-filter { display: grid; justify-items: end; gap: 0.9rem; }
+.n-filter > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem clamp(1.3rem, 2.2vw, 2.2rem); }
+.n-filter button {
+  position: relative;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--n-text);
+  line-height: 1.4;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: color 0.12s linear;
+}
+.n-filter button:hover { color: var(--violet-hot); }
+.n-filter button[aria-pressed="true"] { color: var(--ink); }
+.n-filter button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--violet);
+}
+
+/* the month stays beside its own items while they pass */
+.n-month { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(1.5rem, 3vw, 3rem); }
+.n-month + .n-month { border-top: 1px solid var(--line-hi); }
+.n-month[hidden], .n-row[hidden] { display: none; }
+.n-month__name { position: sticky; top: calc(var(--head) + 1rem); align-self: start; padding: 1.7rem 0; }
+.n-month__name span { display: block; color: var(--ink-faint); }
+
+.n-row { position: relative; }
+.n-row + .n-row::before, .n-row[hidden] + .n-row::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(var(--drawn, 1));
+  transform-origin: 0 0;
+}
+.n-row.is-first::before { display: none; }
+.n-row a {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) clamp(9rem, 17vw, 16rem);
+  gap: clamp(1.2rem, 2.6vw, 2.6rem);
+  padding: 1.9rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.n-day { font-size: var(--n-text); line-height: 1.3; color: var(--violet-hot); }
+.n-day b { display: block; font-family: var(--pixel); font-weight: 400; font-size: clamp(2.8rem, 4.4vw, 4.2rem); line-height: 0.86; }
+.n-row[data-kind="issue"] .n-kind { color: var(--ink); }
+.n-row .n-item { margin-top: 0.2rem; }
+.n-row .n-text { margin-top: 0.5rem; max-width: 34em; }
+.n-row .n-link { margin-top: 0.8rem; }
+.n-row__pic { display: block; align-self: start; outline: 1px solid var(--line); outline-offset: -1px; overflow: hidden; aspect-ratio: 4 / 3; }
+.n-none { padding: 2.5rem 0 0; font-size: var(--n-item); color: var(--ink); }
+
+/* ---------- 5. the way out ------------------------------------------ */
+
+.n-bye {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: end;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  margin: var(--n-gap) var(--gutter) clamp(4rem, 12vh, 7rem);
+  border-bottom: 1px solid var(--line-hi);
+}
+.n-bye__sky { overflow: hidden; }
+.news main .n-bye__sky img { width: clamp(11rem, 23vw, 21rem); margin: 0 auto -14%; }
+.n-bye__copy { padding-bottom: clamp(1.5rem, 5vh, 3rem); }
+.n-bye .n-form { margin-top: 1.4rem; max-width: 34rem; }
+
+.news .case-legal { margin-top: 0; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* ---------- an issue ------------------------------------------------ */
+
+.n-issue { padding: calc(var(--head) + 0.6rem) var(--gutter) 0; }
+.n-folio a { color: inherit; text-decoration: none; transition: color 0.12s linear; }
+.n-folio a:hover { color: var(--violet-hot); }
+.n-issue__top .n-title { max-width: 14ch; margin-top: clamp(2.2rem, 8vh, 5rem); }
+.n-issue__line { font-size: clamp(1.15rem, 1.5vw, 1.5rem); line-height: 1.45; color: var(--ink-dim); }
+/* the promise beside the picture, the picture whole */
+.n-issue__cover { overflow: hidden; aspect-ratio: 4 / 3; }
+
+.n-issue__read, .n-issue__open {
+  display: grid;
+  grid-template-columns: minmax(0, 3.4fr) minmax(0, 8.6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.6rem, 8vh, 5rem);
+}
+.n-issue__open { align-items: start; margin-top: clamp(2.2rem, 6vh, 4rem); }
+/* what's in the issue and how far you are, beside the text */
+.n-rail { position: sticky; top: calc(var(--head) + 1.5rem); align-self: start; }
+.n-rail nav { position: relative; margin-top: 1rem; padding-left: 1.3rem; }
+.n-rail nav::before, .n-rail nav::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.n-rail nav::after { background: var(--violet); transform: scaleY(var(--read, 0)); transform-origin: 0 0; }
+.n-rail li + li { margin-top: 0.7rem; }
+.n-rail li a { font-size: var(--n-text); line-height: 1.4; color: var(--ink-faint); text-decoration: none; transition: color 0.12s linear; }
+.n-rail li a:hover { color: var(--violet-hot); }
+.n-rail li.is-on a { color: var(--ink); }
+
+.n-body { max-width: 38rem; }
+.n-body > p { font-size: clamp(1.08rem, 1.25vw, 1.25rem); line-height: 1.68; color: rgba(255, 255, 255, 0.86); }
+.n-body > p + p { margin-top: 1.15em; }
+.n-body > .n-body__open { font-size: clamp(1.2rem, 1.6vw, 1.6rem); line-height: 1.5; color: var(--ink); }
+.n-body > h2 { margin: clamp(2.6rem, 7vh, 4rem) 0 0.8rem; scroll-margin-top: calc(var(--head) + 1.5rem); }
+.n-body figure { margin: clamp(2.4rem, 6vh, 3.6rem) 0; }
+.n-fig { display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.n-body figcaption { margin-top: 0.8rem; font-size: 1rem; line-height: 1.5; color: var(--ink-faint); }
+
+.n-end {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  margin: var(--n-gap) var(--gutter);
+  padding-top: clamp(2.2rem, 6vh, 3.5rem);
+  border-top: 1px solid var(--line-hi);
+}
+.n-end .n-form { margin-top: 1.4rem; }
+.n-turns { display: grid; gap: 1.8rem; align-content: start; }
+.n-next { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.5rem; align-items: center; color: inherit; text-decoration: none; }
+.n-next__pic { display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+
+/* ---------- tablets and phones -------------------------------------- */
+
+@media (max-width: 1000px) {
+  .n-read ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.4rem; }
+  .n-read li:nth-child(odd)  { padding-left: 0; }
+  .n-read li:nth-child(even) { padding-right: 0; }
+  .n-read li:nth-child(3)::before { display: none; }
+  .n-month { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .n-month__name { position: static; padding: 1.7rem 0 0.2rem; }
+  .n-month__name span { display: inline; }
+  .n-archive .n-sec__top { flex-direction: column; align-items: flex-start; }
+  .n-filter { justify-items: start; }
+  .n-filter > div { justify-content: flex-start; }
+}
+
+@media (max-width: 900px) {
+  .n-front, .n-issue__read, .n-issue__open, .n-end { grid-template-columns: minmax(0, 1fr); }
+  .n-front { gap: 4rem; }
+  .n-news { padding-left: 0; }
+  .n-news::before { display: none; }
+  .n-rail { position: static; }
+  .n-welcome { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .n-stage { --apex: clamp(20rem, 44svh, 27rem); }
+}
+
+@media (max-width: 700px) {
+  .news { --n-gap: clamp(5rem, 14vh, 7rem); }
+
+  .n-folio { gap: 0.8rem; }
+  .n-stage .n-folio span:nth-child(2) { display: none; }
+  .n-stage .n-folio span:first-child { max-width: 9.5em; }
+  .n-folio span:last-child { text-align: right; }
+  .n-stage .n-folio { font-size: 1rem; align-items: end; }
+  .n-stage .n-folio span:last-child { max-width: 9em; }
+
+  /* the name on two lines: "Horizon" is 3.34em wide */
+  .n-plate h1 { font-size: calc(100cqi / 3.36); line-height: 0.92; white-space: normal; }
+  .n-stage {
+    --r: max(118vw, 62svh);
+    --apex: calc(var(--head) + 5.2rem + (100vw - var(--gutter) * 2) * 0.62);
+    min-height: max(100svh, 44rem);
+  }
+  .n-welcome { bottom: 1.6rem; }
+
+  .n-form__row { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+  .n-form input { flex: none; }
+  .news .cta { justify-content: center; }
+
+  .n-lead__pic { aspect-ratio: 4 / 3; margin: 0 calc(var(--gutter) * -1); }
+  .n-lead__text { columns: 1; }
+  .n-sec__top { flex-direction: column; align-items: flex-start; }
+  .n-read ul { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .n-read li, .n-read li:first-child, .n-read li:last-child { padding: 1.5rem 0 1.7rem; }
+  .n-read li + li::before, .n-read li:nth-child(3)::before { display: block; top: 0; bottom: auto; width: 100%; height: 1px; transform: none; }
+
+  .n-filter { gap: 0.6rem; }
+  .n-filter > div { gap: 0 1.6rem; }
+  .n-filter button { min-height: 44px; }
+  .n-filter button[aria-pressed="true"]::after { bottom: 6px; }
+
+  .n-row a { grid-template-columns: 3.6rem minmax(0, 1fr); gap: 1rem 1.1rem; padding: 1.7rem 0 1.9rem; }
+  .n-row__pic { grid-column: 2; }
+  .n-row[data-kind="news"] .n-row__pic { display: none; }   /* issues keep theirs */
+  .n-lead .n-meta span:nth-child(3) { display: none; }
+
+  .n-bye { grid-template-columns: minmax(0, 1fr); gap: 2rem; border-bottom: 0; }
+  .n-bye__sky { border-bottom: 1px solid var(--line-hi); }
+  .news main .n-bye__sky img { width: 13rem; }
+  .n-issue__open { gap: 1.8rem; margin-top: 1.4rem; }
+  .n-issue__cover { margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); }
+  .n-next { grid-template-columns: 7rem minmax(0, 1fr); gap: 1.1rem; }
+}
+
+/* Phone pass, 23 Dec 2026. The dark crosses in less scroll and the lead
+   story comes up while it does, so a thumb never passes through a screen
+   of black. */
+@media (max-width: 700px), (pointer: coarse) and (max-height: 520px) {
+  .n-anim .n-cross::after { height: 60svh; }
+  .n-anim .n-front { position: relative; z-index: 1; margin-top: -44svh; }
+}
+@media (max-width: 350px) {
+  .n-stage .n-folio { font-size: 0.875rem; }   /* two lines, or the name sinks into the rim */
+}
+@media (pointer: coarse) {
+  .n-body { -webkit-user-select: none; user-select: none; }
+}

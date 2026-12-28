@@ -31,6 +31,95 @@
 
   var N = cards.length;
 
+  /* --- the colour field ----------------------------------------------
+
+     Each project brings its own colour, and it fills the whole stage
+     (21 Dec 2026). On the deck it blends continuously with the scroll,
+     so the stage is always exactly as far between two projects as the
+     cards are; on the phone it changes with the description and CSS
+     eases it. */
+  function rgb(hex) {
+    var h = (hex || "#000000").replace("#", "");
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  /* Blended in OKLab, where the halfway point between two colours is a
+     colour of its own rather than the brown that plain RGB passes
+     through, and only across the middle of the step between two cards:
+     for most of the scroll the stage is simply the project's colour. */
+  function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function gam(c) { c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; return Math.round(Math.max(0, Math.min(1, c)) * 255); }
+  function toLab(c) {
+    var r = lin(c[0]), g = lin(c[1]), b = lin(c[2]);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+  function toRgb(o) {
+    var l = Math.pow(o[0] + 0.3963377774 * o[1] + 0.2158037573 * o[2], 3);
+    var m = Math.pow(o[0] - 0.1055613458 * o[1] - 0.0638541728 * o[2], 3);
+    var s = Math.pow(o[0] - 0.0894841775 * o[1] - 1.2914855480 * o[2], 3);
+    return [gam( 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+            gam(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+            gam(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)];
+  }
+  var FIELDS = panels.map(function (p) { return toLab(rgb(p.getAttribute("data-field"))); });
+  /* the ramps above and below the stage (.work::before / ::after) start
+     and end on the first and last cover's colour */
+  if (panels.length) {
+    section.style.setProperty("--field-first", panels[0].getAttribute("data-field"));
+    section.style.setProperty("--field-last", panels[panels.length - 1].getAttribute("data-field"));
+  }
+  var fieldNow = "";
+  function paint(x) {
+    if (!FIELDS.length) return;
+    var a = Math.max(0, Math.min(FIELDS.length - 1, Math.floor(x)));
+    var b = Math.min(FIELDS.length - 1, a + 1);
+    var f = Math.max(0, Math.min(1, (x - a - 0.25) / 0.5));
+    f = f * f * (3 - 2 * f);
+    var c = toRgb([0, 1, 2].map(function (j) {
+      return FIELDS[a][j] + (FIELDS[b][j] - FIELDS[a][j]) * f;
+    }));
+    var v = "rgb(" + c.join(",") + ")";
+    if (v === fieldNow) return;
+    fieldNow = v;
+    /* The deck writes the section's own background every frame (a plain
+       colour, never a custom property, which would restyle everything
+       inside it each time). The section, not the stage, since 21 Dec
+       2026: the black veils that lead into and out of the projects lie
+       between the two and run on under the clear stage. The phone changes
+       it once per project, through --field, so CSS can ease it. */
+    if (gallery) { section.style.backgroundColor = ""; section.style.setProperty("--field", v); }
+    else section.style.backgroundColor = v;
+  }
+
+  /* the picture inside each card, which moves a little against its frame,
+     and the dark layer over it that sets a card back without making it
+     see-through. Its opacity is written directly, never through a custom
+     property, which would restyle the card every frame. */
+  var inner = cards.map(function (el) {
+    return Array.prototype.slice.call(el.querySelectorAll("img, .card__motion"));
+  });
+  var shades = cards.map(function (el) {
+    var s = document.createElement("span");
+    s.className = "card__shade";
+    s.setAttribute("aria-hidden", "true");
+    el.appendChild(s);
+    return s;
+  });
+  var floor = document.createElement("div");
+  floor.className = "deck__shadow";
+  floor.setAttribute("aria-hidden", "true");
+  deck.insertBefore(floor, deck.firstChild);
+  var floorNow = "";
+
+  function shade(k, v) {
+    var t = v.toFixed(3);
+    if (shades[k].__v !== t) { shades[k].__v = t; shades[k].style.opacity = t; }
+  }
+
   /* --- which section this is ----------------------------------------
 
      On a phone the stylesheet lays the covers out as a plain column and
@@ -50,6 +139,8 @@
   function releaseCards() {
     cards.forEach(function (el) {
       el.style.cssText = "";
+      inner[cards.indexOf(el)].forEach(function (m) { m.style.transform = ""; });
+      shade(cards.indexOf(el), 0);
       el.classList.remove("is-current");
       // the stylesheet is laying these out as a plain column now, so every
       // cover is a normal link again and takes the keyboard like one
@@ -78,7 +169,17 @@
   function measure() {
     var sy = window.scrollY;
     var h  = window.innerHeight;
-    var under = copy ? copy.getBoundingClientRect().bottom : 0;
+    /* Where the copy's bottom edge sits once it is stuck, not where it
+       happens to be now: read at the top of the page it was thousands of
+       pixels down, the line fell past every cover, and the description
+       ran two projects ahead of the cover on screen (fixed 21 Dec 2026). */
+    var under = 0;
+    if (copy) {
+      var top = parseFloat(getComputedStyle(copy).top) || 0;
+      under = Math.min(copy.getBoundingClientRect().bottom, top + copy.offsetHeight);
+      /* a phone held sideways has the words beside the covers, not above */
+      if (copy.getBoundingClientRect().right <= deck.getBoundingClientRect().left) under = 0;
+    }
     var g = { h: h, line: under + (h - under) * 0.5, tops: [], mids: [] };
     for (var k = 0; k < N; k++) {
       var r = cards[k].getBoundingClientRect();
@@ -103,7 +204,9 @@
       if (gallery) {
         var d = Math.abs(geo.mids[k] - mid) / h;
         var o = 1 - Math.min(1, d / REACH) * (1 - FLOOR);
-        cards[k].style.opacity = o.toFixed(3);
+        /* darker, not see-through: on the coloured field a faded cover
+           reads as a ghost of itself */
+        shade(k, (1 - o) * 0.75);
         if (d < nearD) { nearD = d; near = k; }
       }
     }
@@ -167,8 +270,11 @@
   /* --- tuning ------------------------------------------------------- */
 
   var GAP    = 0.075;   // space between stacked cards, as a share of the deck
-  var LIFT   = 130;     // px each card is pushed back per step away
-  var DIM    = 0.68;    // how much of its opacity a neighbour gives up
+  var LIFT   = 150;     // px each card is pushed back per step away
+  var DIM    = 0.5;     // how dark a neighbour gets (it stays solid)
+  var TILT   = 30;      // degrees a neighbour leans away, one step off the front
+  var DRIFT  = 6;       // % the picture slides inside its frame, one step off
+  var SWELL  = 0.14;    // how much larger the picture is, one step off
   var VANISH = 1.7;     // distance at which a card is gone entirely
   var DUR    = 800;     // ms for one card change, start to finish
   var CATCH  = 300;     // ms per card while catching up to a fast scroll
@@ -358,6 +464,7 @@
     for (var k = 0; k < panels.length; k++) {
       panels[k].classList.toggle("is-active", k === i);
     }
+    if (gallery && i >= 0) paint(i);
     /* Cards the deck is only passing through on its way to a distant one
        get their copy plainly: the shuffle measures every character, and
        running it four times inside one catch-up buys nothing legible.
@@ -489,8 +596,12 @@
     var top    = track.getBoundingClientRect().top;
     var usable = track.offsetHeight - stage.offsetHeight;
     if (usable <= 0) return 0;
-    var tail = stage.offsetHeight * 0.45;          // hold on the last card
-    var seg  = Math.max(1, (usable - tail) / (N - 1));
+    /* No hold on the last card since 21 Dec 2026: the deck arrives on it
+       exactly as the stage lets go, so the page scrolls on into the next
+       section without a stretch where nothing moves (Filipp: "the project
+       is now stuck in place... prevents it and makes it a bit harder to
+       scroll"). The track in styles.css lost the same 0.45 of a screen. */
+    var seg  = Math.max(1, usable / (N - 1));
     return Math.min(N - 1, Math.max(0, -top / seg));
   }
 
@@ -521,14 +632,25 @@
       }
       el.style.visibility = "visible";
 
-      // dims to DIM by one step away, then out to nothing by VANISH
+      /* One step off the front a card is pushed back, leans away from
+         the viewer like a page on a drum, and goes darker while staying
+         solid: on a coloured field a see-through card reads as a ghost.
+         Past one step it fades out by VANISH. The lean eases in, so the
+         card you are reading is flat and only starts to turn as it goes. */
       var k  = Math.min(1, a);
-      var op = 1 - k * DIM;
-      if (a > 1) op *= Math.max(0, (VANISH - a) / (VANISH - 1));
+      var op = a > 1 ? Math.max(0, (VANISH - a) / (VANISH - 1)) : 1;
+      var e  = k * k * (3 - 2 * k);
+      var rot = (d > 0 ? -1 : 1) * TILT * e;
 
       el.style.transform = "translate3d(0," + (d * step).toFixed(2) + "px," +
-                           (-k * LIFT).toFixed(2) + "px)";
+                           (-k * LIFT).toFixed(2) + "px) rotateX(" + rot.toFixed(2) + "deg)";
       el.style.opacity = op.toFixed(3);
+      shade(i, k * DIM);
+
+      var dd = Math.max(-1, Math.min(1, d));
+      var mt = a < 0.0005 ? "none" :
+               "translate3d(0," + (-dd * DRIFT).toFixed(2) + "%,0) scale(" + (1 + k * SWELL).toFixed(4) + ")";
+      for (var m = 0; m < inner[i].length; m++) inner[i][m].style.transform = mt;
       el.style.zIndex = String(100 - Math.round(a * 20));
       var front = a < 0.5;
       el.classList.toggle("is-current", front);
@@ -547,6 +669,19 @@
           (el.classList.contains("is-sharp") || (el.__px && el.__px.raf))) {
         pxCoarse(el);
       }
+    }
+
+    paint(u);
+
+    // the shadow sits under the card in front, follows it as it starts to
+    // move, and is gone before the card has leaned far enough to show it
+    var off = Math.round(u) - u;
+    var fo = Math.max(0, 1 - Math.abs(off) / 0.14);
+    var fs = fo.toFixed(3) + "|" + (off * step).toFixed(1);
+    if (fs !== floorNow) {
+      floorNow = fs;
+      floor.style.opacity = fo.toFixed(3);
+      floor.style.transform = "translate3d(0," + (off * step).toFixed(2) + "px,0)";
     }
 
     // flips at the halfway point, which is where the copy hands over too
@@ -727,6 +862,12 @@
     geo = null;
     var was = gallery;
     gallery = isGallery();                // the breakpoint may have changed
+    if (was !== gallery) {                // the colour moves to the other element
+      fieldNow = "";
+      stage.style.backgroundColor = "";
+      section.style.backgroundColor = "";
+      if (gallery && shown >= 0) paint(shown);
+    }
 
     for (var k = 0; k < panels.length; k++) restore(k);
 

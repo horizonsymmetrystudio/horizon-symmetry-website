@@ -253,3 +253,11 @@
   .auth__test,
   .auth__hosy { animation: none; }
 }
+
+/* Phone pass, 23 Dec 2026: the login pages hold nothing a client needs to
+   copy, so on a phone they are locked like the rest of the site. The client
+   space itself stays selectable (an IBAN, a hex). */
+@media (pointer: coarse) {
+  .portal { -webkit-user-select: none; user-select: none; }
+  .portal input, .portal textarea { -webkit-user-select: text; user-select: text; }
+}
