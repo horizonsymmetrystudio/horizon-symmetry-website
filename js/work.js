@@ -72,6 +72,34 @@
     section.style.setProperty("--field-first", panels[0].getAttribute("data-field"));
     section.style.setProperty("--field-last", panels[panels.length - 1].getAttribute("data-field"));
   }
+  /* A project can carry a gradient instead of one colour: data-field-
+     gradient="<top> <bottom>" (KOMNATA, 29 Dec 2026: its Cyan deep into
+     its Cyan). It is a layer of its own at the back of the stage, under
+     the same black veil the section carries (styles.css .work__tint), and
+     it fades in and out with the same blend as the colour, so the change
+     between two projects is still one movement. Desktop only: the phone
+     keeps the single colour in data-field. */
+  var tints = panels.map(function (p) {
+    var g = (p.getAttribute("data-field-gradient") || "").trim().split(/\s+/);
+    if (g.length < 2 || !stage) return null;
+    var el = document.createElement("div");
+    el.className = "work__tint";
+    el.setAttribute("aria-hidden", "true");
+    el.style.setProperty("--tint-top", g[0]);
+    el.style.setProperty("--tint-bottom", g[1]);
+    stage.insertBefore(el, stage.firstChild);
+    el.__o = "";
+    return el;
+  });
+  function tint(a, b, f) {
+    for (var k = 0; k < tints.length; k++) {
+      if (!tints[k]) continue;
+      var w = gallery ? 0 : (k === a ? 1 - f : 0) + (k === b && b !== a ? f : 0);
+      var o = w.toFixed(3);
+      if (tints[k].__o !== o) { tints[k].__o = o; tints[k].style.opacity = o; }
+    }
+  }
+
   var fieldNow = "";
   function paint(x) {
     if (!FIELDS.length) return;
@@ -79,6 +107,7 @@
     var b = Math.min(FIELDS.length - 1, a + 1);
     var f = Math.max(0, Math.min(1, (x - a - 0.25) / 0.5));
     f = f * f * (3 - 2 * f);
+    tint(a, b, f);
     var c = toRgb([0, 1, 2].map(function (j) {
       return FIELDS[a][j] + (FIELDS[b][j] - FIELDS[a][j]) * f;
     }));

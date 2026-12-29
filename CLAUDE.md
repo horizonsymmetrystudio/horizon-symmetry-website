@@ -37,6 +37,15 @@ Change one, check the other.
 arm64 binaries in about ten seconds. No Homebrew, no sudo. An older handoff claimed video work was
 blocked; it was wrong.
 
+**Smooth wheel scrolling (29 Dec 2026) is Lenis on every public page EXCEPT the homepage:** `assets/vendor/lenis.min.js`
+(v1.1.13, the Blacktower build) plus `js/smooth.js`, loaded last so GSAP pages hand it their ticker. On the homepage it
+read to Filipp in Safari as "very laggy... like low FPS", worst on the Projects deck (headless engines showed no frame
+drop, so his Safari is the measure), and it was taken off there the same day; do not put it back on index.html without
+him trying it. Duration 1.15 s is the feel knob
+(heavier 1.4, snappier 0.9); the deck's own `GLIDE` in `work.js` smooths on top of it. Touch stays native, inner
+scroll boxes keep their own scrolling, a click stops the glide (so handoff.js and case.js start from a still page),
+the open menu freezes the page. A new page needs both script tags, after its own scripts.
+
 **Vercel serves every file in the repo.** `CLAUDE.md` and `SEO/` were publicly readable until
 2026-09-25. `.vercelignore` now keeps them off the deploy; any new internal file or folder goes in
 there in the same commit, then check it 404s on the live URL.
@@ -122,6 +131,24 @@ client. Connection steps, SQL and everyday tasks: `portal-setup/README.md`.
   which would advertise the path.
 
 ## Known open items
+- **Testimonials (29 Dec 2026) wait on real client words.** The section (`#testimonials`, between the projects and the
+  team) and the hero's star line are built: `css/words.css`, `js/words.js`, five `<figure class="word" data-sample>`
+  placeholders in `index.html`. A `data-sample` figure renders only on 127.0.0.1/localhost and is removed everywhere
+  else; with no real figure left, the section and the hero line stay hidden (checked under a non-local hostname). To add
+  one: replace the text, name and role, set `data-rating` to what the client gave, delete `data-sample`. The hero
+  score (bottom right, level with the button, hidden on phones) is the average of the real ratings, never typed by
+  hand, and no count is ever shown (his call: five reads as few). **Layout (29 Dec 2026, from his reference of a sofa
+  product shot):** title "What our clients say" and the score on the margin, one full-width picture, the cards running
+  right to left over its foot (`words.js` copies the cards once, centres one, and moves the track one transform a frame
+  at 42 px/s; it leaves the row still when the real quotes do not fill it). Not a CSS animation: Safari snapped a paused
+  one back, so the hovered card jumped (his report, 29 Dec 2026). Hover eases the row to a stop (about 2 px of drift)
+  and brings the card forward (1.03), brighter; a finger holds it on a phone; Reduce motion makes it a row scrolled by
+  hand. The cards are clear glass like the projects lens (backdrop blur, a hairline rim bright at the top left), and
+  every star is a gold to violet gradient (a masked shape, so copies carry no SVG ids). No "sample" label shows on
+  the page: he knows. The picture is the HS star as four
+  obsidian pieces with violet light through the gap (his Gemini image, upscaled 4x with Real-ESRGAN:
+  `assets/words/object-{1600,3000}.jpg`, sources in `_source/Testimonials picture (29 Dec 2026)/`). Impeccable flags the auto-scroll; it stays because he asked for it. No reviews exist on Contra,
+  Fiverr or anywhere on file.
 - **The team page is held back (28 Dec 2026)** until its portraits stop reading as AI. `team.html`, `css/team.css`,
   `js/team.js` and `assets/team/` are deliberately left uncommitted, so they never deploy. To ship it: commit those,
   add `<a href="team.html">Team</a>` back to the top nav and `<li><a href="team.html"><span>Team</span></a></li>` to

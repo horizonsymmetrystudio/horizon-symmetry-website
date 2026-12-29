@@ -56,7 +56,8 @@
 <link rel="preload" href="assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="css/styles.css?v=202612232145">
+<link rel="stylesheet" href="css/styles.css?v=202612291445">
+<link rel="stylesheet" href="css/words.css?v=202612291554">
 <!-- loaded here only so the case layout can be measured before opening it -->
 <link rel="stylesheet" href="css/case.css?v=202612232145">
 
@@ -400,6 +401,14 @@
           </svg>
         </span>
       </a>
+
+      <!-- The clients' average rating in the bottom right corner, level
+           with the button (29 Dec 2026). Worked out by js/words.js from the
+           testimonials; hidden until there is a real one, and never a count. -->
+      <a class="hero__score" href="#testimonials" hidden data-hero-score>
+        <span class="stars"></span>
+        <span class="hero__score-num" data-score-text></span>
+      </a>
     </div>
 
     <!-- softens the cut from starfield to black at the section edge -->
@@ -410,7 +419,7 @@
   <!-- The stage pins to the viewport for the whole section and never moves.
        Scrolling slides the deck instead: cards rise from below, the front one
        centred and lit, its neighbours set back in depth and dimmed. -->
-  <section class="work" id="work" aria-labelledby="work-title" style="--n: 5; --field: #13525B">
+  <section class="work" id="work" aria-labelledby="work-title" style="--n: 5; --field: #164C8A">
     <div class="work__track">
       <div class="work__stage">
         <div class="work__inner">
@@ -423,7 +432,7 @@
           <hr class="work__rule">
 
           <div class="work__panel">
-            <article class="project is-active" data-i="0" data-url="arcut.html" data-field="#13525B">
+            <article class="project is-active" data-i="0" data-url="arcut.html" data-field="#164C8A">
               <h3 class="project__name">Ar/Cut</h3>
               <div class="project__body">
                 <p>
@@ -447,7 +456,8 @@
               </div>
             </article>
 
-            <article class="project" data-i="2" data-url="komnata.html" data-field="#33266E">
+            <article class="project" data-i="2" data-url="komnata.html" data-field="#8DEEED"
+                     data-field-gradient="#256F6E #8DEEED">
               <h3 class="project__name">KOMNATA</h3>
               <div class="project__body">
                 <p>
@@ -489,19 +499,16 @@
                the current one sits centred, its neighbours hang above and
                below it, further back and dimmer. -->
           <div class="deck">
-            <!-- Ar/Cut's cover carries the background pass in motion, with the
-                 logotype held. The still stays as the poster and as the ghost
-                 that flies into the case page, and it is cut from this clip's
-                 first frame so the two never disagree. -->
+            <!-- Ar/Cut's cover is the microphone still from Filipp's portfolio
+                 (29 Dec 2026), replacing the teal title clip. Kept whole at 4:3,
+                 since the microphone sits near the right edge and the
+                 desktop frame is about 1.2:1. The case page
+                 opens on the same picture (arcut-00.jpg), so the ghost lands
+                 on what it shows. -->
             <a class="card" data-i="0" href="arcut.html"
                aria-label="Open the Ar/Cut case study">
-              <img src="assets/work/arcut.jpg?v=202609021700" alt="Ar/Cut"
-                   width="1600" height="1000" decoding="async">
-              <video class="card__motion" width="1728" height="1080"
-                     autoplay muted loop playsinline preload="auto"
-                     poster="assets/work/arcut.jpg?v=202609021700" aria-hidden="true">
-                <source src="assets/work/arcut-motion.mp4?v=202609021700" type="video/mp4">
-              </video>
+              <img src="assets/work/arcut.jpg?v=202612291500" alt="Ar/Cut"
+                   width="1600" height="1200" decoding="async">
             </a>
             <!-- Same clip as the case cover, cropped to the shape this deck
                  wants. The still is cut from its first frame, so the poster and
@@ -536,6 +543,109 @@
 
         </div>
       </div>
+  </section>
+
+  <!-- Testimonials (29 Dec 2026, round 2 on his reference: a large
+       picture with the quotes overlapping its foot, running right to left
+       by themselves; a hovered card comes forward and the row stops).
+       One <figure class="word"> per client, in their own words, with
+       their rating out of 5 in data-rating. A figure marked data-sample
+       is a placeholder: js/words.js shows it only on this Mac (127.0.0.1)
+       and removes it everywhere else, and the whole section and the hero
+       line stay hidden until at least one real quote is here. To add a
+       real one: replace the text, the name and the role, set data-rating
+       to what they gave, and delete data-sample. js/words.js copies the
+       cards for the loop; write each quote here once. -->
+  <section class="words" id="testimonials" aria-labelledby="words-title" hidden data-words>
+    <div class="words__head">
+      <h2 class="section-label" id="words-title">What our clients say</h2>
+      <p class="words__score" hidden data-score>
+        <span class="stars"></span>
+        <span data-score-text></span>
+      </p>
+    </div>
+
+    <!-- The HS star as an object: four pieces of black obsidian with violet
+         light through the star between them (Gemini, 29 Dec 2026, upscaled
+         4x with Real-ESRGAN; sources in _source/Testimonials picture).
+         On a phone the frame is nearly square and the picture is cropped
+         to its middle, so it is drawn about three screens wide there. -->
+    <div class="words__picture">
+      <img src="assets/words/object-1600.jpg?v=202612291545"
+           srcset="assets/words/object-1600.jpg?v=202612291545 1600w,
+                   assets/words/object-3000.jpg?v=202612291545 3000w"
+           sizes="(max-width: 900px) 300vw, 100vw"
+           alt="" width="3000" height="1286" loading="lazy" decoding="async">
+    </div>
+
+    <div class="words__rail" data-rail>
+      <div class="words__track">
+        <figure class="word" id="word-legallens" data-rating="5" data-sample>
+          <div class="word__stars"></div>
+          <blockquote>
+            <p>Sample text, waiting for LegalLens. Two or three sentences in the
+               client's own words: what they came to us for, what it was like
+               to work with us, and what changed once it was out.</p>
+          </blockquote>
+          <figcaption>
+            <b class="word__name">Their name</b>
+            <span class="word__role">Their role, LegalLens</span>
+          </figcaption>
+        </figure>
+
+        <figure class="word" id="word-bidou" data-rating="5" data-sample>
+          <div class="word__stars"></div>
+          <blockquote>
+            <p>Sample text, waiting for BIDOU. Two or three sentences in the
+               client's own words: what they came to us for, what it was like
+               to work with us, and what changed once it was out.</p>
+          </blockquote>
+          <figcaption>
+            <b class="word__name">Their name</b>
+            <span class="word__role">Their role, BIDOU</span>
+          </figcaption>
+        </figure>
+
+        <figure class="word" id="word-komnata" data-rating="5" data-sample>
+          <div class="word__stars"></div>
+          <blockquote>
+            <p>Sample text, waiting for KOMNATA. Two or three sentences in the
+               client's own words: what they came to us for, what it was like
+               to work with us, and what changed once it was out.</p>
+          </blockquote>
+          <figcaption>
+            <b class="word__name">Their name</b>
+            <span class="word__role">Their role, KOMNATA</span>
+          </figcaption>
+        </figure>
+
+        <figure class="word" id="word-arcut" data-rating="5" data-sample>
+          <div class="word__stars"></div>
+          <blockquote>
+            <p>Sample text, waiting for Ar/Cut. Two or three sentences in the
+               client's own words: what they came to us for, what it was like
+               to work with us, and what changed once it was out.</p>
+          </blockquote>
+          <figcaption>
+            <b class="word__name">Their name</b>
+            <span class="word__role">Their role, Ar/Cut</span>
+          </figcaption>
+        </figure>
+
+        <figure class="word" id="word-crude" data-rating="5" data-sample>
+          <div class="word__stars"></div>
+          <blockquote>
+            <p>Sample text, waiting for CRUDE. Two or three sentences in the
+               client's own words: what they came to us for, what it was like
+               to work with us, and what changed once it was out.</p>
+          </blockquote>
+          <figcaption>
+            <b class="word__name">Their name</b>
+            <span class="word__role">Their role, CRUDE</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <!-- Each frame is redrawn as one GPU point per device pixel; the <img> is
@@ -666,11 +776,12 @@ if (getComputedStyle(document.querySelector(".hero__scene")).display !== "none")
 <script src="js/hero.js?v=202608291318" defer></script>
 <script src="js/menu.js?v=202608291318" defer></script>
 <script src="js/nav.js?v=202612212000" defer></script>
-<script src="js/work.js?v=202612232100" defer></script>
+<script src="js/work.js?v=202612291445" defer></script>
 <script src="js/lens.js?v=202612261610" defer></script>
 <!-- the case view is opened in place, so its behaviour lives here too -->
 <script src="js/case.js?v=202612232100" defer></script>
 <script src="js/handoff.js?v=202612212000" defer></script>
+<script src="js/words.js?v=202612291553" defer></script>
 <script src="js/about.js?v=202608291318" defer></script>
 <script src="js/mesh.js?v=202608291318" defer></script>
 </body>

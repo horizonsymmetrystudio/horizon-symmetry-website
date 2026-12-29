@@ -908,7 +908,7 @@ body.menu-open { overflow: hidden; }
      came in. */
   --runup: clamp(7rem, 26svh, 18rem);
   /* the phone's ramps end on the toned colour its section carries */
-  --field-first-t: color-mix(in oklab, var(--field-first, #13525B) 40%, #000);
+  --field-first-t: color-mix(in oklab, var(--field-first, #164C8A) 40%, #000);
   --field-last-t: color-mix(in oklab, var(--field-last, #7D1A20) 40%, #000);
   padding-top: var(--runup);
   padding-bottom: var(--runup);
@@ -985,7 +985,7 @@ body.menu-open { overflow: hidden; }
      background image over it, eased so no band reads as an edge. */
   .work {
     --reach: 46svh;
-    background-color: var(--field-first, #13525B);
+    background-color: var(--field-first, #164C8A);
     background-image: linear-gradient(to right,
       rgba(0, 0, 0, 0.55) 0%,
       rgba(0, 0, 0, 0.561) 5%,
@@ -1037,7 +1037,36 @@ body.menu-open { overflow: hidden; }
   .work__track { position: relative; z-index: 1; }
   /* two classes: the stage's own rule further down sets its colour */
   .work .work__stage { background-color: transparent; }
+
+  /* A project whose colour is a gradient (KOMNATA: Cyan deep into Cyan,
+     29 Dec 2026). work.js lays this over the back of the stage and fades
+     it with the blend; the veil is the section's own, step for step, so
+     the gradient shows as the same hint on the left as every other
+     project's colour. */
+  .work__tint {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background-image:
+      linear-gradient(to right,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.561) 5%,
+        rgba(0, 0, 0, 0.589) 10%,
+        rgba(0, 0, 0, 0.632) 15%,
+        rgba(0, 0, 0, 0.685) 20%,
+        rgba(0, 0, 0, 0.744) 25%,
+        rgba(0, 0, 0, 0.806) 30%,
+        rgba(0, 0, 0, 0.865) 35%,
+        rgba(0, 0, 0, 0.918) 40%,
+        rgba(0, 0, 0, 0.961) 45%,
+        rgba(0, 0, 0, 0.989) 50%,
+        rgba(0, 0, 0, 1) 55%),
+      linear-gradient(to bottom, var(--tint-top), var(--tint-bottom));
+  }
 }
+@media (max-width: 900px) { .work__tint { display: none; } }
 
 /* scroll distance for the pin: 90% of a screen from one project to the
    next, and the stage lets go the moment the last one is in front. Until

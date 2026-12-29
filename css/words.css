@@ -1,0 +1,324 @@
+/* ===================================================================
+   Testimonials (29 Dec 2026), between the projects and the team.
+
+   Laid out on Filipp's reference (a product shot with the quotes
+   overlapping its foot): the title and the score on the margin, one
+   large picture the width of the screen, and the cards running right to
+   left across its lower part by themselves. The cards are clear glass,
+   like the lens over the project covers: the picture shows through them,
+   softened, with a bright hairline where the top edge catches the light.
+   A card under the pointer comes forward, brightens and stops the row
+   where it is; let go and it settles back and the row runs on. On a phone
+   a finger on the row holds it. With Reduce motion the row stands still
+   and scrolls sideways by hand.
+
+   js/words.js runs the row: one transform on the track a frame, with the
+   speed eased down to nothing under the pointer and back up after. A CSS
+   animation was tried first and dropped: Safari pauses one by snapping
+   it back a few pixels, so the card jumped away from the pointer
+   (29 Dec 2026). It also copies the cards once for the loop, and leaves
+   the row standing still when the real quotes are too few to fill it.
+   =================================================================== */
+
+.words {
+  position: relative;
+  background: var(--void);
+  padding: clamp(5rem, 13vh, 9.5rem) 0 clamp(5rem, 13vh, 9rem);
+  overflow: hidden;
+
+  --word-w: min(44rem, 46vw);
+  --word-gap: clamp(0.75rem, 1.1vw, 1.25rem);
+  --word-r: clamp(10px, 0.85vw, 16px);
+  /* how far the cards ride up over the picture: over the lower quarter
+     of the bottom two pieces, never so far that the star stops reading */
+  --word-over: clamp(9rem, 18.5vh, 14rem);
+}
+
+.words[hidden] { display: none; }
+
+/* title on the left margin, the overall score level with it on the right */
+.words__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  flex-wrap: wrap;
+  padding-inline: var(--gutter);
+  position: relative;
+  z-index: 2;
+}
+
+.words__head .section-label {
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+}
+
+.words__score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+}
+.words__score[hidden] { display: none; }
+.words__score .stars { --star: clamp(1.1rem, 1.35vw, 1.4rem); }
+
+/* ---------- stars ---------------------------------------------------- */
+
+/* Each star is the shape cut out of a gold-to-violet gradient, so every
+   star carries both (29 Dec 2026: "purple golden gradient... every
+   star"). The shape is a mask, so there are no SVG ids to clash when the
+   cards are copied. The unlit row is the same shape in faint white; the
+   lit row is clipped to the score. */
+.stars {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  --star: 1rem;
+}
+.stars__row {
+  display: inline-flex;
+  gap: calc(var(--star) * 0.2);
+  white-space: nowrap;
+}
+.stars__row i {
+  display: block;
+  flex: none;
+  width: var(--star);
+  height: var(--star);
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.22 6.5L12 17.27l-5.82 3.18 1.22-6.5-4.8-4.55 6.55-.85z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.22 6.5L12 17.27l-5.82 3.18 1.22-6.5-4.8-4.55 6.55-.85z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.stars__row--on {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+}
+.stars__row--on i {
+  background: linear-gradient(160deg, #FFE39A 0%, #F4BC4C 40%, #B963EC 62%, #8F36DE 100%);
+}
+
+/* ---------- the picture ---------------------------------------------- */
+
+/* The width of the screen. Its top and foot melt into the page, so it
+   sits on the black without a box. The foot fades late, so the glass
+   cards still have the floor's light behind them. */
+.words__picture {
+  position: relative;
+  height: clamp(24rem, 66vh, 50rem);
+  margin-top: clamp(0.25rem, 1vh, 1rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 82%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 82%, transparent 100%);
+  pointer-events: none;
+}
+.words__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* ---------- the row of cards ----------------------------------------- */
+
+/* The rail is the window, the track runs inside it. The padding gives a
+   card room to come forward, and its shadow room to fall, unclipped. */
+.words__rail {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--word-over));
+  padding-block: 1.25rem 2.25rem;
+  overflow: hidden;
+}
+
+.words__track {
+  display: flex;
+  width: max-content;
+  margin-left: var(--word-start, var(--gutter));
+}
+
+/* Running: two identical halves, so moving by one half lands exactly
+   where it began. words.js moves it; this only readies the layer. */
+.words__rail.is-moving .words__track { will-change: transform; }
+
+/* Too few to fill the row: they stand still, centred. */
+.words__rail.is-still .words__track {
+  margin-inline: auto;
+}
+
+/* ---------- a card --------------------------------------------------- */
+
+/* Clear glass: what is behind shows through, softened enough to read
+   over, with a faint sheen that is brightest at the top. The thickness is
+   light, not a frame: a hairline rim bright at the top left and fading
+   round (::before), and a soft brightening just under the top edge.
+   Every card is the same height (the row stretches them) with the name at
+   the foot. The gap is a margin, not a flex gap, so each half of the
+   loop measures exactly its cards. */
+.word {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: var(--word-w);
+  margin: 0 var(--word-gap) 0 0;
+  padding: clamp(1.75rem, 3.6vw, 3.5rem) clamp(1.6rem, 4vw, 4rem) clamp(1.6rem, 3.2vw, 3.1rem);
+  border-radius: var(--word-r);
+  background: linear-gradient(165deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.035) 40%,
+    rgba(255, 255, 255, 0.025) 70%,
+    rgba(255, 255, 255, 0.045) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+          backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow:
+    inset 0 22px 34px -30px rgba(255, 255, 255, 0.22),
+    0 26px 44px -30px rgba(0, 0, 0, 0.85);
+  color: var(--ink-dim);
+  transition:
+    transform 0.55s var(--ease-out),
+    color 0.55s var(--ease-out);
+}
+.word::before,
+.word::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* the rim */
+.word::before {
+  padding: 1px;
+  background: linear-gradient(150deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(255, 255, 255, 0.05) 62%,
+    rgba(255, 255, 255, 0.2) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.8;
+  transition: opacity 0.55s var(--ease-out);
+}
+/* the brighter glass of a card brought forward, faded in over the rest */
+.word::after {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035) 60%);
+  opacity: 0;
+  transition: opacity 0.55s var(--ease-out);
+}
+.word > * { position: relative; z-index: 1; }
+
+.word__stars { --star: clamp(1.05rem, 1.25vw, 1.3rem); }
+
+.word blockquote { margin: clamp(1.25rem, 2.6vh, 1.8rem) 0 0; }
+.word blockquote p {
+  margin: 0;
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.55vw, 1.6rem);
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-wrap: pretty;
+}
+
+.word figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: auto;
+  padding-top: clamp(1.5rem, 3.2vh, 2.3rem);
+  font-size: clamp(0.88rem, 0.95vw, 0.98rem);
+  line-height: 1.35;
+}
+.word__name { font-weight: 500; color: var(--ink); }
+.word__role { color: var(--ink-faint); }
+
+/* Forward and brighter under the pointer (words.js holds the row while a
+   card is hovered). The short wait before it rises keeps a pointer
+   passing over the row from lifting every card it crosses; letting go is
+   immediate. Pointer screens only: a tap on a phone would leave a card
+   stuck forward. */
+@media (hover: hover) and (pointer: fine) {
+  .word:hover {
+    z-index: 2;
+    transform: scale(1.03);
+    color: var(--ink);
+    transition-delay: 0.15s;
+  }
+  .word:hover::before { opacity: 1; transition-delay: 0.15s; }
+  .word:hover::after { opacity: 1; transition-delay: 0.15s; }
+}
+
+/* ---------- the hero corner ----------------------------------------- */
+
+/* The button's row becomes three columns: the button in the middle where
+   it always was, the rating in the right one, ending on the margin and
+   level with the button (29 Dec 2026: "in the corner... the stars a bit
+   bigger"). */
+.hero__action {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: var(--gutter);
+}
+.hero__action .cta { grid-column: 2; }
+
+.hero__score {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  text-decoration: none;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(1.15rem);
+  transition: opacity 1s var(--ease-out) 0.55s, transform 1s var(--ease-out) 0.55s, color 0.1s linear;
+}
+.hero__score[hidden] { display: none; }
+.hero__score .stars { --star: clamp(1.1rem, 1.35vw, 1.4rem); }
+.is-ready .hero__score { opacity: 1; transform: none; }
+.hero__score:hover,
+.hero__score:focus-visible { color: var(--violet-hot); }
+
+/* the phone hero is one title, one line, one button: the rating stays in
+   the testimonials there */
+@media (max-width: 700px) {
+  .hero__score { display: none; }
+}
+
+/* ---------- phones ----------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .words {
+    --word-w: 82vw;
+    --word-over: clamp(5.5rem, 13vh, 7.5rem);
+  }
+  .words__head { align-items: flex-start; flex-direction: column; gap: 0.9rem; }
+  .words__score { margin: 0; }
+  /* the picture is cropped to its middle here: this height keeps the
+     whole mark inside the side margins */
+  .words__picture { height: clamp(18rem, 50vh, 26rem); margin-top: 0; }
+  .word blockquote p { font-size: clamp(1.02rem, 4.4vw, 1.2rem); }
+}
+
+/* Reduce motion: nothing runs; the cards scroll sideways by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .words__rail {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .words__rail::-webkit-scrollbar { display: none; }
+  .words__track { margin-left: var(--gutter); padding-right: var(--gutter); }
+  .word, .word::before, .word::after { transition: none; }
+  .word { scroll-snap-align: center; }
+  .words__rail .word:hover { transform: none; }
+  .hero__score { transition: none; }
+}
